@@ -1,29 +1,29 @@
 ---
-title: Mengambil Konteks dengan Retrieval
-description: Memberi model pengetahuan yang relevan dengan mencari potongan dokumen sebelum bertanya, memahami potongan dan skor kemiripan, serta kenapa pencarian yang buruk menghasilkan jawaban yang buruk.
+title: "Fetching Context with Retrieval"
+description: "Give a model relevant knowledge by searching for document chunks before asking, understand chunks and similarity scores, and why bad search produces bad answers."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Model nggak tahu isi dokumen internalmu, dan jendela konteksnya terbatas, jadi kamu nggak bisa menempelkan semuanya. Retrieval menyelesaikannya: cari potongan yang relevan lebih dulu, lalu berikan hanya itu kepada model.
+A model doesn't know what is in your internal documents, and its context window is limited, so you can't paste everything in. Retrieval solves this: find the relevant chunks first, then give only those to the model.
 
-![Ilustrasi untuk bab Mengambil Konteks dengan Retrieval](../../../assets/chapter-art/context-retrieval-basics.svg)
+![Illustration for the chapter Fetching Context with Retrieval](../../../assets/chapter-art/context-retrieval-basics.svg)
 
-## Alurnya
+## The flow
 
-Ada tiga langkah. Pecah dokumen menjadi potongan kecil, cari potongan yang paling cocok dengan pertanyaan, lalu sisipkan potongan itu ke prompt bersama pertanyaannya. Kualitas jawaban hampir selalu ditentukan di langkah pencarian, bukan di model.
+There are three steps. Split documents into small chunks, find the chunks that best match the question, then insert those chunks into the prompt along with the question. The quality of the answer is almost always decided in the search step, not in the model.
 
-## Pencarian sederhana
+## Simple search
 
-Sistem produksi memakai embedding, yaitu vektor angka yang menangkap makna. Prinsipnya bisa kamu lihat dengan versi sederhana yang menghitung kata yang sama antara pertanyaan dan potongan.
+Production systems use embeddings, which are vectors of numbers that capture meaning. You can see the principle with a simple version that counts the words shared between the question and a chunk.
 
 ```js
 const chunks = [
-  'Pengembalian dana diproses dalam 7 hari kerja setelah barang diterima.',
-  'Pengiriman reguler memakan waktu 2 sampai 4 hari kerja.',
-  'Kata sandi bisa diganti lewat menu profil, bagian keamanan.',
+  'A refund is processed within 7 business days after the item arrives.',
+  'Regular shipping takes 2 to 4 business days.',
+  'Your password can be changed in the profile menu, under security.',
 ];
 
 function words(text) {
@@ -38,7 +38,7 @@ function score(query, chunk) {
   return shared;
 }
 
-const query = 'berapa lama pengembalian dana';
+const query = 'how long for a refund';
 const ranked = chunks
   .map((text) => ({ text, score: score(query, text) }))
   .sort((a, b) => b.score - a.score);
@@ -48,31 +48,31 @@ console.log(ranked[1].score, ranked[1].text);
 ```
 
 ```text
-2 Pengembalian dana diproses dalam 7 hari kerja setelah barang diterima.
-0 Pengiriman reguler memakan waktu 2 sampai 4 hari kerja.
+2 A refund is processed within 7 business days after the item arrives.
+0 Regular shipping takes 2 to 4 business days.
 ```
 
-Potongan tentang pengembalian dana menang dengan skor tertinggi. Pendekatan kata sama ini rapuh: ia gagal kalau pertanyaan memakai sinonim, dan itulah alasan embedding dipakai di praktik.
+The chunk about refunds wins with the highest score. This shared-word approach is fragile: it fails when the question uses synonyms, which is why embeddings are used in practice.
 
-## Ukuran potongan
+## Chunk size
 
-Potongan terlalu besar membawa banyak hal yang nggak relevan dan menghabiskan konteks. Potongan terlalu kecil kehilangan konteks di sekitarnya, sehingga kalimat jadi ambigu. Titik awal yang umum ialah beberapa paragraf per potongan dengan sedikit tumpang tindih, lalu disesuaikan dengan hasil nyata.
+A chunk that is too big carries a lot that isn't relevant and uses up the context. A chunk that is too small loses the context around it, so sentences become ambiguous. A common starting point is a few paragraphs per chunk with a little overlap, then adjust based on real results.
 
-## Saat pencarian salah
+## When the search is wrong
 
-Kalau potongan yang diambil nggak relevan, model akan menjawab dari potongan yang salah dengan percaya diri, atau mengarang. Dua pertahanan: tampilkan sumber potongan di jawaban supaya bisa diperiksa, dan izinkan model menjawab "nggak ada di dokumen" ketika potongan yang ditemukan nggak menjawab pertanyaan.
+If the retrieved chunks aren't relevant, the model will answer confidently from the wrong chunk, or make something up. Two defenses: show the source of the chunk in the answer so it can be checked, and allow the model to answer "it isn't in the documents" when the chunks found don't answer the question.
 
-## Mengukur retrieval
+## Measuring retrieval
 
-Pisahkan evaluasi pencarian dari evaluasi jawaban. Siapkan beberapa pertanyaan dengan potongan yang benar, lalu cek apakah potongan itu muncul di tiga hasil teratas. Kalau pencariannya buruk, mengganti model nggak akan membantu.
+Evaluate search separately from answers. Prepare a few questions with the correct chunk, then check whether that chunk shows up in the top three results. If the search is bad, swapping the model won't help.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Minta agent menampilkan potongan yang diambil untuk beberapa pertanyaan uji, bukan hanya jawaban akhirnya. Kalau potongannya meleset, perbaiki pencarian atau cara memotong dulu sebelum menyentuh prompt.
+<Aside type="tip" title="If an AI agent does the work">
+Ask the agent to show the retrieved chunks for a few test questions, not only the final answer. If the chunks miss, fix the search or the way you cut the documents before touching the prompt.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Retrieval mencari potongan relevan dulu, lalu memberikannya ke model bersama pertanyaan.
-- Kualitas jawaban sangat bergantung pada kualitas pencarian.
-- Ukuran potongan perlu seimbang antara konteks cukup dan noise sedikit.
-- Tampilkan sumber, izinkan jawaban "nggak ada", dan ukur pencarian terpisah dari jawaban.
+- Retrieval finds relevant chunks first, then gives them to the model along with the question.
+- The quality of the answer depends heavily on the quality of the search.
+- Chunk size needs to balance enough context against little noise.
+- Show sources, allow an "it isn't there" answer, and measure search separately from answers.

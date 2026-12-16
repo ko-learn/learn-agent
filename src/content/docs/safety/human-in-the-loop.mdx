@@ -1,36 +1,36 @@
 ---
-title: Persetujuan Manusia untuk Tindakan Berisiko
-description: Memilah tindakan agent berdasarkan risiko, meminta persetujuan untuk yang nggak bisa dibatalkan, dan merancang permintaan persetujuan yang cukup jelas untuk dinilai.
+title: "Human Approval for Risky Actions"
+description: "Sort agent actions by risk, ask for approval on the ones that can't be undone, and design approval requests clear enough to judge."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Agent yang meminta izin untuk setiap hal akan segera diabaikan, dan agent yang nggak pernah meminta izin cepat atau lambat akan merusak sesuatu. Seninya ada di memilah: tindakan mana yang cukup dijalankan, dan mana yang perlu manusia.
+An agent that asks permission for everything will soon be ignored, and an agent that never asks will sooner or later break something. The skill is in sorting: which actions are fine to just run, and which need a human.
 
-![Ilustrasi untuk bab Persetujuan Manusia untuk Tindakan Berisiko](../../../assets/chapter-art/safety-human-in-the-loop.svg)
+![Illustration for the chapter Human Approval for Risky Actions](../../../assets/chapter-art/safety-human-in-the-loop.svg)
 
-## Pilah berdasarkan risiko
+## Sort by risk
 
-Dua pertanyaan menentukan tingkat risiko sebuah tindakan. Apakah bisa dibatalkan? Dan seberapa jauh dampaknya? Membaca berkas bisa dibatalkan dan nggak berdampak keluar, jadi aman. Menghapus folder, mengirim email, atau menjalankan perintah di server produksi sulit dibatalkan dan berdampak luas.
+Two questions set the risk level of an action. Can it be undone? And how far does its impact reach? Reading a file can be undone and has no effect outside, so it is safe. Deleting a folder, sending an email, or running a command on a production server is hard to undo and has wide impact.
 
-| Tindakan | Bisa dibatalkan? | Dampak keluar? | Perlakuan |
+| Action | Can it be undone? | Outside impact? | Treatment |
 | --- | --- | --- | --- |
-| Membaca berkas | Ya | Nggak | Jalankan langsung |
-| Mengedit berkas di cabang | Ya (git) | Nggak | Jalankan, tinjau diff |
-| Menjalankan tes | Ya | Nggak | Jalankan langsung |
-| Menghapus data | Nggak | Mungkin | Minta persetujuan |
-| Mengirim pesan | Nggak | Ya | Minta persetujuan |
-| Deploy ke produksi | Sulit | Ya | Persetujuan dan jejak |
+| Reading a file | Yes | No | Run directly |
+| Editing a file on a branch | Yes (git) | No | Run, review the diff |
+| Running tests | Yes | No | Run directly |
+| Deleting data | No | Maybe | Ask for approval |
+| Sending a message | No | Yes | Ask for approval |
+| Deploying to production | Hard | Yes | Approval and an audit trail |
 
-Tabel seperti ini bisa kamu tuliskan sebagai aturan di konfigurasi agent, sehingga keputusan nggak bergantung pada tebakan model.
+A table like this can be written as rules in the agent's configuration, so the decision doesn't depend on the model's guess.
 
-## Kebijakan sebagai kode
+## Policy as code
 
-Di contoh ini, tiap tindakan dicek terhadap daftar sebelum dijalankan. Tindakan yang nggak dikenal diperlakukan sebagai berisiko, jadi sistem gagal ke arah aman.
+In this example, every action is checked against a list before it runs. An action that isn't recognized is treated as risky, so the system fails toward safety.
 
-![Alur persetujuan tindakan](../../../assets/diagrams/approval-flow.svg)
+![Action approval flow](../../../assets/diagrams/approval-flow.svg)
 
 ```js
 const POLICY = {
@@ -57,23 +57,23 @@ sendEmail -> ask
 formatDisk -> ask
 ```
 
-Tindakan `formatDisk` nggak ada di daftar, jadi hasilnya `ask`. Prinsip ini penting: bawaan yang aman berarti tindakan baru nggak otomatis diizinkan.
+The `formatDisk` action isn't in the list, so the result is `ask`. This principle matters: a safe default means a new action isn't automatically allowed.
 
-## Permintaan yang bisa dinilai
+## Requests that can be judged
 
-Persetujuan hanya berguna kalau kamu paham apa yang kamu setujui. Permintaan yang baik menyebut tindakan, sasarannya, alasannya, dan dampaknya, dalam bahasa yang singkat. "Izinkan menjalankan perintah?" membuat orang menekan ya tanpa membaca. Bandingkan dengan: "Hapus folder `build/` (412 berkas, bisa dibuat ulang dengan `npm run build`) untuk membersihkan hasil build lama."
+Approval is only useful if you understand what you are approving. A good request names the action, its target, the reason, and the impact, in short language. "Allow running the command?" makes people press yes without reading. Compare it with: "Delete the `build/` folder (412 files, can be rebuilt with `npm run build`) to clear out old build output."
 
-## Kelelahan persetujuan
+## Approval fatigue
 
-Kalau agent meminta persetujuan terlalu sering, manusia mulai menekan setuju otomatis. Jaga supaya permintaan langka dan bermakna dengan mengizinkan langsung semua tindakan yang aman dan bisa dibatalkan. Lebih sedikit permintaan berarti lebih banyak perhatian untuk yang benar-benar penting.
+If an agent asks for approval too often, humans start pressing approve on autopilot. Keep requests rare and meaningful by allowing every safe, reversible action directly. Fewer requests means more attention for the ones that really matter.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Baca daftar tindakan yang diizinkan otomatis di konfigurasi agent. Pastikan perintah destruktif seperti `rm -rf`, `git push --force`, dan akses produksi ada di sisi "minta persetujuan", dan bahwa bawaan untuk yang nggak dikenal ialah bertanya.
+<Aside type="tip" title="If an AI agent does the work">
+Read the list of automatically allowed actions in the agent's configuration. Make sure destructive commands like `rm -rf`, `git push --force`, and production access are on the "ask for approval" side, and that the default for anything unrecognized is to ask.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Pilah tindakan menurut bisa-tidaknya dibatalkan dan luas dampaknya.
-- Jalankan langsung yang aman, minta persetujuan untuk yang destruktif atau keluar.
-- Tindakan yang nggak dikenal sebaiknya default ke bertanya.
-- Permintaan persetujuan harus jelas dan langka, supaya manusia benar-benar membacanya.
+- Sort actions by whether they can be undone and how wide their impact is.
+- Run the safe ones directly, and ask for approval on the destructive or outward-facing ones.
+- Actions that aren't recognized should default to asking.
+- Approval requests must be clear and rare, so humans actually read them.

@@ -1,23 +1,23 @@
 ---
-title: Keluaran Terstruktur dan Validasi
-description: Meminta model menjawab dalam format JSON yang bisa diperiksa, memvalidasi sebelum dipakai, dan menangani jawaban yang rusak dengan percobaan ulang yang terkendali.
+title: "Structured Output and Validation"
+description: "Ask the model to answer in a JSON format that can be checked, validate before using it, and handle broken answers with a controlled retry."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Jawaban model berupa teks bebas. Program butuh data yang pasti: kategori, angka, daftar. Jembatannya ialah keluaran terstruktur, dan aturan emasnya: jangan percaya, validasi.
+A model's answer is free text. A program needs definite data: a category, a number, a list. The bridge is structured output, and the golden rule is: don't trust, validate.
 
-![Ilustrasi untuk bab Keluaran Terstruktur dan Validasi](../../../assets/chapter-art/tools-structured-output.svg)
+![Illustration for the chapter Structured Output and Validation](../../../assets/chapter-art/tools-structured-output.svg)
 
-## Minta bentuk yang jelas
+## Ask for a clear shape
 
-Dalam prompt atau definisi alat, sebut bentuk yang kamu harapkan dengan kolom, tipe, dan nilai yang diizinkan. Makin sempit pilihannya, makin kecil peluang jawaban aneh. Daftar tertutup seperti `"bug" | "feature" | "question"` jauh lebih aman daripada kategori bebas.
+In the prompt or the tool definition, name the shape you expect, with fields, types, and the allowed values. The narrower the choices, the smaller the chance of a strange answer. A closed list like `"bug" | "feature" | "question"` is much safer than a free category.
 
-## Validasi sebelum memakai
+## Validate before using
 
-Apa pun yang datang dari model harus dianggap masukan pengguna: bisa rusak, bisa salah tipe. Di contoh ini, model disimulasikan dengan beberapa jawaban, dan validator memeriksa tiap jawaban.
+Anything that comes from the model should be treated as user input: it can be broken, it can have the wrong type. In this example, the model is simulated with a few answers, and a validator checks each one.
 
 ```js
 const ALLOWED = ['bug', 'feature', 'question'];
@@ -27,20 +27,20 @@ function validate(raw) {
   try {
     data = JSON.parse(raw);
   } catch {
-    return { ok: false, error: 'bukan JSON valid' };
+    return { ok: false, error: 'not valid JSON' };
   }
   if (!ALLOWED.includes(data.category)) {
-    return { ok: false, error: `kategori tidak dikenal: ${data.category}` };
+    return { ok: false, error: `unknown category: ${data.category}` };
   }
   if (!Number.isInteger(data.priority) || data.priority < 1 || data.priority > 3) {
-    return { ok: false, error: 'priority harus 1 sampai 3' };
+    return { ok: false, error: 'priority must be 1 to 3' };
   }
   return { ok: true, data };
 }
 
 const answers = [
   '{"category":"bug","priority":2}',
-  'Tentu! Ini hasilnya: {"category":"bug"}',
+  'Sure! Here is the result: {"category":"bug"}',
   '{"category":"urgent","priority":1}',
   '{"category":"feature","priority":9}',
 ];
@@ -49,20 +49,20 @@ for (const a of answers) console.log(validate(a));
 
 ```text
 { ok: true, data: { category: 'bug', priority: 2 } }
-{ ok: false, error: 'bukan JSON valid' }
-{ ok: false, error: 'kategori tidak dikenal: urgent' }
-{ ok: false, error: 'priority harus 1 sampai 3' }
+{ ok: false, error: 'not valid JSON' }
+{ ok: false, error: 'unknown category: urgent' }
+{ ok: false, error: 'priority must be 1 to 3' }
 ```
 
-Hanya jawaban pertama lolos. Jawaban kedua gagal karena model menambahkan kalimat pembuka, yang sering terjadi. Sisanya gagal karena nilainya di luar daftar yang diizinkan.
+Only the first answer passes. The second fails because the model added an opening sentence, which happens often. The rest fail because the value is outside the allowed list.
 
-## Percobaan ulang yang terkendali
+## A controlled retry
 
-Saat validasi gagal, kamu bisa meminta model memperbaiki dengan menyertakan pesan galatnya. Tapi batasi jumlah percobaan, karena loop tanpa batas membakar biaya.
+When validation fails, you can ask the model to fix it by including the error message. But limit the number of attempts, because a loop with no limit burns money.
 
 ```js
 const replies = [
-  'Hasilnya: {"category":"bug"}',
+  'Result: {"category":"bug"}',
   '{"category":"bug","priority":2}',
 ];
 let attempt = 0;
@@ -71,41 +71,41 @@ const fakeModel = () => replies[attempt++];
 function validate(raw) {
   try {
     const d = JSON.parse(raw);
-    return Number.isInteger(d.priority) ? { ok: true, data: d } : { ok: false, error: 'priority hilang' };
+    return Number.isInteger(d.priority) ? { ok: true, data: d } : { ok: false, error: 'priority missing' };
   } catch {
-    return { ok: false, error: 'bukan JSON valid' };
+    return { ok: false, error: 'not valid JSON' };
   }
 }
 
 for (let i = 0; i < 3; i++) {
   const result = validate(fakeModel());
-  console.log(`percobaan ${i + 1}:`, result.ok ? 'berhasil' : result.error);
+  console.log(`attempt ${i + 1}:`, result.ok ? 'succeeded' : result.error);
   if (result.ok) break;
 }
 ```
 
 ```text
-percobaan 1: bukan JSON valid
-percobaan 2: berhasil
+attempt 1: not valid JSON
+attempt 2: succeeded
 ```
 
-Percobaan pertama gagal, yang kedua berhasil, dan loop berhenti. Batas tiga percobaan menjamin biaya nggak lepas kendali. Kalau semuanya gagal, jangan diam-diam memakai data setengah jadi: laporkan kegagalan atau serahkan ke manusia.
+The first attempt fails, the second succeeds, and the loop stops. The limit of three attempts guarantees the cost doesn't run away. If all of them fail, don't quietly use half-finished data: report the failure or hand it to a human.
 
-## Skema sebagai kontrak
+## The schema as a contract
 
-Tuliskan bentuk data sebagai skema, misalnya JSON Schema, lalu pakai skema yang sama untuk prompt dan validasi. Dengan satu sumber kebenaran, prompt dan kode nggak saling menyimpang saat bentuknya berubah.
+Write the shape of the data as a schema, for example JSON Schema, then use the same schema for the prompt and the validation. With one source of truth, the prompt and the code don't drift apart when the shape changes.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Periksa kode agent untuk `JSON.parse` tanpa `try`, dan hasil model yang dipakai langsung tanpa validasi tipe dan rentang. Pastikan ada batas percobaan ulang dan jalur yang jelas saat semuanya gagal.
+<Aside type="tip" title="If an AI agent does the work">
+Check the agent's code for `JSON.parse` without `try`, and model results used directly without type and range validation. Make sure there is a retry limit and a clear path for when everything fails.
 </Aside>
 
-## Kolom yang nggak boleh dipercaya begitu saja
+## Fields you shouldn't trust blindly
 
-Beberapa kolom perlu perhatian ekstra. Id yang dikembalikan model harus dicocokkan dengan data yang memang ada, karena model bisa mengarang id yang terlihat meyakinkan. Angka perlu dicek rentangnya. Teks bebas yang nanti ditampilkan ke pengguna atau disisipkan ke perintah harus dibersihkan, karena isinya bisa berasal dari dokumen yang nggak tepercaya. Validasi bentuk saja nggak cukup, nilainya juga harus masuk akal untuk sistemmu.
+Some fields need extra attention. An id the model returns must be matched against data that really exists, because a model can invent an id that looks convincing. Numbers need a range check. Free text that will later be shown to a user or inserted into a command must be cleaned, because it may come from an untrusted document. Validating the shape isn't enough, the value must also make sense for your system.
 
-## Ringkasan
+## Summary
 
-- Minta bentuk data yang sempit, dengan nilai terbatas bila mungkin.
-- Perlakukan keluaran model sebagai masukan nggak tepercaya dan validasi tiap kolom.
-- Percobaan ulang dengan pesan galat boleh, tapi harus punya batas.
-- Satu skema untuk prompt dan validasi mencegah keduanya saling menyimpang.
+- Ask for a narrow data shape, with limited values when possible.
+- Treat model output as untrusted input and validate every field.
+- A retry with the error message is fine, but it must have a limit.
+- One schema for both the prompt and the validation keeps the two from drifting apart.

@@ -1,21 +1,21 @@
 ---
-title: Context Engineering
-description: Memilih apa yang masuk ke context window agent lewat anggaran token dan prioritas, supaya informasi penting nggak terdorong keluar.
+title: "Context Engineering"
+description: "Choose what goes into an agent's context window through a token budget and priorities, so the important information doesn't get pushed out."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Context window ibarat meja kerja yang ukurannya terbatas. Agent yang bagus bukan yang menaruh semua berkas di meja, tapi yang menaruh berkas yang tepat. Itu inti context engineering.
+A context window is like a desk with limited space. A good agent isn't the one that puts every file on the desk, but the one that puts the right files there. That is the core of context engineering.
 
-![Ilustrasi untuk bab Context Engineering](../../../assets/chapter-art/context-context-engineering.svg)
+![Illustration for the chapter Context Engineering](../../../assets/chapter-art/context-context-engineering.svg)
 
-## Anggaran token
+## The token budget
 
-Setiap potongan informasi punya ongkos, yaitu jumlah token yang dimakannya. Cara kasar menghitungnya ialah membagi jumlah karakter dengan empat. Untuk keputusan desain itu cukup, sementara hitungan resmi bisa kamu minta dari API saat dibutuhkan. Dengan anggaran tetap, pertanyaannya jadi sederhana: dari semua potongan yang tersedia, mana yang masuk?
+Every piece of information has a cost: the number of tokens it takes. A rough way to count is to divide the number of characters by four. That is enough for design decisions, and you can ask the API for the official count when you need it. With a fixed budget, the question becomes simple: out of all the pieces available, which ones go in?
 
-Contoh berikut menyusun context dari daftar potongan. Tiap potongan punya prioritas, dan potongan berprioritas rendah dibuang lebih dulu saat anggaran habis. Urutan asli dipertahankan supaya prompt tetap terbaca masuk akal.
+The example below builds a context from a list of pieces. Each piece has a priority, and low-priority pieces are dropped first when the budget runs out. The original order is kept so the prompt still reads sensibly.
 
 ```js
 const estimateTokens = (text) => Math.ceil(text.length / 4);
@@ -52,22 +52,22 @@ kept: system rules, task, cart.js
 tokens used: 42
 ```
 
-Pada hasil di atas, `old chat` dan `readme` tersingkir. Itu keputusan yang bisa kamu pertanggungjawabkan: aturan, tugas, dan kode yang sedang dikerjakan masih ada, dan obrolan soal makan siang nggak mengubah apa pun.
+In the result above, `old chat` and `readme` are dropped. That is a decision you can defend: the rules, the task, and the code being worked on are still there, and the chat about lunch changes nothing.
 
-## Apa yang diprioritaskan
+## What gets priority
 
-Aturan dan tugas selalu menang, karena tanpa itu agent kehilangan arah. Setelahnya, kode yang sedang dikerjakan lebih berharga daripada dokumentasi umum, dan hasil tool terbaru lebih berharga daripada obrolan lama. Obrolan yang sudah selesai paling pantas dibuang atau diringkas, topik berikutnya membahas caranya.
+Rules and the task always win, because without them the agent loses direction. After that, the code being worked on is worth more than general documentation, and recent tool results are worth more than old chat. Finished conversation is the best candidate to drop or summarize, and the next topic covers how.
 
-Perhatikan juga posisi. Model cenderung memberi perhatian lebih pada awal dan akhir context, sementara bagian tengah yang panjang lebih mudah terlewat. Taruh aturan di awal dan tugas yang sedang berjalan di akhir. Hindari memasukkan satu file raksasa utuh kalau yang dibutuhkan cuma satu fungsi di dalamnya.
+Pay attention to position too. Models tend to give more attention to the start and end of the context, while a long middle is easier to miss. Put the rules at the start and the current task at the end. Avoid pasting one huge file whole when all you need is one function in it.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent mulai mengulang pertanyaan yang sudah kamu jawab atau melupakan aturan proyek, curigai context yang penuh. Ringkas atau mulai sesi baru, dan pindahkan aturan penting ke file instruksi proyek supaya selalu dimuat di awal.
+<Aside type="tip" title="If an AI agent does the work">
+If the agent starts repeating questions you already answered or forgetting the project's rules, suspect a full context. Summarize or start a new session, and move the important rules into a project instruction file so they are always loaded at the start.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Context window terbatas, jadi isinya harus dipilih dengan sengaja.
-- Hitung ongkos tiap potongan dalam token dan beri prioritas.
-- Aturan dan tugas diprioritaskan, obrolan lama dibuang lebih dulu.
-- Taruh instruksi penting di awal dan tugas aktif di akhir.
-- Masukkan bagian file yang relevan, bukan seluruh isinya.
+- The context window is limited, so its contents must be chosen on purpose.
+- Count the cost of each piece in tokens and give it a priority.
+- Rules and the task come first, and old chat is dropped first.
+- Put important instructions at the start and the active task at the end.
+- Include the relevant part of a file, not all of it.

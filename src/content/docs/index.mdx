@@ -1,17 +1,17 @@
 ---
 title: Learn Agent
-description: "Dasar membangun dan memakai AI agent dalam bahasa Indonesia: anatomi agent, context engineering, tool, izin dan sandbox, verifikasi hasil, eval, dan biaya, dengan contoh JavaScript tanpa API key."
+description: "The basics of building and using AI agents in English: agent anatomy, context engineering, tools, permissions and sandboxes, verifying results, evals, and cost, with JavaScript examples that need no API key."
 template: splash
 hero:
-  tagline: Pahami cara kerja AI agent dari dalam, supaya kamu tahu apa yang diizinkan, diperiksa, dan dibatasi. Semua contoh jalan tanpa API key.
+  tagline: Understand how an AI agent works from the inside, so you know what to allow, check, and limit. Every example runs without an API key.
   image:
     file: ../../assets/hero.svg
     alt: ""
   actions:
-    - text: Mulai belajar
+    - text: Start learning
       link: getting-started/workflow-vs-agent/
       icon: right-arrow
-    - text: Langsung ke Izin dan Sandbox
+    - text: Jump to Permissions and Sandboxes
       link: safety/permissions/
       variant: minimal
 ---
@@ -19,31 +19,31 @@ hero:
 import { Icon } from '@astrojs/starlight/components';
 
 <div class="home-stats">
-	<div><strong>16</strong><span>bab pendek</span></div>
-	<div><strong>6</strong><span>bagian materi</span></div>
-	<div><strong>22</strong><span>blok kode untuk dicoba</span></div>
+	<div><strong>16</strong><span>short chapters</span></div>
+	<div><strong>6</strong><span>sections</span></div>
+	<div><strong>22</strong><span>code blocks to try</span></div>
 </div>
 
-## Isi materi
+## What is inside
 
 <div class="home-chapters">
 
 <section class="chap" data-section="getting-started" data-total="2">
 <img class="chap__art" src="sections/getting-started.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Mulai
+### Getting started
 
-<p class="chap__desc">Beda workflow dan agent, serta komponen yang membentuk satu agent.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__desc">How a workflow differs from an agent, and the parts that make up an agent.</p>
+<p class="chap__meta">2 chapters · about 5 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 2 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Mulai">
-<form method="dialog" class="chap__dialog-head"><strong>Mulai</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Getting started chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Getting started</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="getting-started/workflow-vs-agent/" title="Beda program yang langkahnya ditentukan kode dan agent yang langkahnya dipilih model, serta cara memutuskan mana yang kamu butuhkan.">Workflow atau Agent</a><small>3 mnt</small></li>
-<li><a href="getting-started/anatomy/" title="Lima komponen yang membentuk agent, yaitu model, tool, loop, context, dan batas, ditulis sebagai satu fungsi kecil yang bisa kamu jalankan.">Anatomi Sebuah Agent</a><small>3 mnt</small></li>
+<li><a href="getting-started/workflow-vs-agent/" title="The difference between a program whose steps are set by code and an agent whose steps are chosen by a model, and how to decide which one you need.">Workflow or Agent</a><small>3 min</small></li>
+<li><a href="getting-started/anatomy/" title="The five parts that make up an agent, which are the model, tools, loop, context, and limits, written as one small function you can run.">The Anatomy of an Agent</a><small>3 min</small></li>
 </ol>
 
 </dialog>
@@ -53,20 +53,20 @@ import { Icon } from '@astrojs/starlight/components';
 <section class="chap" data-section="context" data-total="3">
 <img class="chap__art" src="sections/context.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Konteks
+### Context
 
-<p class="chap__desc">Menyusun context window, anggaran token, memori, dan kompaksi.</p>
-<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
+<p class="chap__desc">Shaping the context window, the token budget, memory, and compaction.</p>
+<p class="chap__meta">3 chapters · about 10 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 3 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Konteks">
-<form method="dialog" class="chap__dialog-head"><strong>Konteks</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Context chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Context</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="context/context-engineering/" title="Memilih apa yang masuk ke context window agent lewat anggaran token dan prioritas, supaya informasi penting nggak terdorong keluar.">Context Engineering</a><small>3 mnt</small></li>
-<li><a href="context/memory-compaction/" title="Cara meringkas riwayat percakapan yang panjang tanpa kehilangan fakta penting, dengan fakta yang disematkan dan ringkasan bagian lama.">Memori dan Kompaksi</a><small>3 mnt</small></li>
-<li><a href="context/retrieval-basics/" title="Memberi model pengetahuan yang relevan dengan mencari potongan dokumen sebelum bertanya, memahami potongan dan skor kemiripan, serta kenapa pencarian yang buruk menghasilkan jawaban yang buruk.">Mengambil Konteks dengan Retrieval</a><small>3 mnt</small></li>
+<li><a href="context/context-engineering/" title="Choose what goes into an agent's context window through a token budget and priorities, so the important information doesn't get pushed out.">Context Engineering</a><small>3 min</small></li>
+<li><a href="context/memory-compaction/" title="How to summarize a long conversation history without losing important facts, using pinned facts and a summary of the older part.">Memory and Compaction</a><small>3 min</small></li>
+<li><a href="context/retrieval-basics/" title="Give a model relevant knowledge by searching for document chunks before asking, understand chunks and similarity scores, and why bad search produces bad answers.">Fetching Context with Retrieval</a><small>3 min</small></li>
 </ol>
 
 </dialog>
@@ -78,18 +78,18 @@ import { Icon } from '@astrojs/starlight/components';
 
 ### Tool
 
-<p class="chap__desc">Merancang tool yang jelas, menangani hasil besar, dan memulihkan error.</p>
-<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
+<p class="chap__desc">Designing clear tools, handling large results, and recovering from errors.</p>
+<p class="chap__meta">3 chapters · about 10 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 3 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Tool">
-<form method="dialog" class="chap__dialog-head"><strong>Tool</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Tool chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Tool</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="tools/designing-tools/" title="Cara menulis nama, deskripsi, dan validasi input tool supaya model memakainya dengan benar, dan pesan error yang membantu model memperbaiki diri.">Merancang Tool</a><small>3 mnt</small></li>
-<li><a href="tools/tool-results/" title="Memangkas output tool yang besar dengan menyisakan awal dan akhir, memberi tahu model bagian mana yang terpotong, dan memulihkan error.">Hasil Tool dan Error</a><small>3 mnt</small></li>
-<li><a href="tools/structured-output/" title="Meminta model menjawab dalam format JSON yang bisa diperiksa, memvalidasi sebelum dipakai, dan menangani jawaban yang rusak dengan percobaan ulang yang terkendali.">Keluaran Terstruktur dan Validasi</a><small>3 mnt</small></li>
+<li><a href="tools/designing-tools/" title="How to write a tool's name, description, and input validation so the model uses it correctly, and error messages that help the model correct itself.">Designing Tools</a><small>3 min</small></li>
+<li><a href="tools/tool-results/" title="Trim large tool output by keeping the start and the end, tell the model which part was cut, and recover from errors.">Tool Results and Errors</a><small>3 min</small></li>
+<li><a href="tools/structured-output/" title="Ask the model to answer in a JSON format that can be checked, validate before using it, and handle broken answers with a controlled retry.">Structured Output and Validation</a><small>3 min</small></li>
 </ol>
 
 </dialog>
@@ -99,20 +99,20 @@ import { Icon } from '@astrojs/starlight/components';
 <section class="chap" data-section="safety" data-total="3">
 <img class="chap__art" src="sections/safety.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Izin dan Keamanan
+### Permissions and safety
 
-<p class="chap__desc">Allowlist perintah, sandbox, dan pertahanan terhadap prompt injection.</p>
-<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
+<p class="chap__desc">Command allowlists, sandboxes, and defenses against prompt injection.</p>
+<p class="chap__meta">3 chapters · about 10 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 3 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Izin dan Keamanan">
-<form method="dialog" class="chap__dialog-head"><strong>Izin dan Keamanan</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Permissions and safety chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Permissions and safety</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="safety/permissions/" title="Cara menyaring perintah agent dengan allowlist, meminta persetujuan untuk aksi berisiko, dan menjalankan agent di sandbox yang bisa dibuang.">Izin dan Sandbox</a><small>3 mnt</small></li>
-<li><a href="safety/prompt-injection/" title="Kenapa teks dari luar bisa membajak agent, dan pertahanan sederhana berupa pelacakan sumber yang nggak tepercaya dan persetujuan untuk aksi berefek samping.">Prompt Injection di Agent</a><small>3 mnt</small></li>
-<li><a href="safety/human-in-the-loop/" title="Memilah tindakan agent berdasarkan risiko, meminta persetujuan untuk yang nggak bisa dibatalkan, dan merancang permintaan persetujuan yang cukup jelas untuk dinilai.">Persetujuan Manusia untuk Tindakan Berisiko</a><small>3 mnt</small></li>
+<li><a href="safety/permissions/" title="How to filter an agent's commands with an allowlist, ask for approval on risky actions, and run the agent in a sandbox that can be thrown away.">Permissions and Sandboxes</a><small>3 min</small></li>
+<li><a href="safety/prompt-injection/" title="Why outside text can hijack an agent, and simple defenses: tracking untrusted sources and requiring approval for actions with side effects.">Prompt Injection in Agents</a><small>3 min</small></li>
+<li><a href="safety/human-in-the-loop/" title="Sort agent actions by risk, ask for approval on the ones that can't be undone, and design approval requests clear enough to judge.">Human Approval for Risky Actions</a><small>3 min</small></li>
 </ol>
 
 </dialog>
@@ -122,20 +122,20 @@ import { Icon } from '@astrojs/starlight/components';
 <section class="chap" data-section="workflow" data-total="3">
 <img class="chap__art" src="sections/workflow.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Alur Kerja
+### Workflow
 
-<p class="chap__desc">Menulis tugas yang bisa dikerjakan agent dan memverifikasi hasilnya.</p>
-<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
+<p class="chap__desc">Writing tasks an agent can do and verifying the results.</p>
+<p class="chap__meta">3 chapters · about 10 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 3 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Alur Kerja">
-<form method="dialog" class="chap__dialog-head"><strong>Alur Kerja</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Workflow chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Workflow</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="workflow/task-brief/" title="Struktur tugas yang bisa dikerjakan agent dengan benar, yaitu tujuan, konteks, batasan, dan kriteria selesai, beserta pemeriksa sederhana untuk menilai kelengkapannya.">Menulis Tugas untuk Agent</a><small>3 mnt</small></li>
-<li><a href="workflow/verification/" title="Kenapa klaim selesai dari agent perlu dicek, dan cara membuat gerbang verifikasi yang menjalankan tes dan pemeriksaan sendiri sebelum menerima hasilnya.">Memverifikasi Hasil Agent</a><small>3 mnt</small></li>
-<li><a href="workflow/planning-loops/" title="Memahami loop dasar agent dari berpikir, bertindak, dan mengamati, kenapa rencana tertulis membantu, dan batas langkah yang mencegah agent berputar tanpa akhir.">Rencana dan Loop Kerja Agent</a><small>4 mnt</small></li>
+<li><a href="workflow/task-brief/" title="The structure of a task an agent can do correctly, which is a goal, context, limits, and a definition of done, with a simple checker to judge how complete it is.">Writing Tasks for Agents</a><small>3 min</small></li>
+<li><a href="workflow/verification/" title="Why an agent's claim of being done needs checking, and how to build a verification gate that runs tests and checks itself before accepting the result.">Verifying an Agent's Work</a><small>3 min</small></li>
+<li><a href="workflow/planning-loops/" title="Understand the basic agent loop of think, act, and observe, why a written plan helps, and the step limit that stops an agent from spinning forever.">Plans and the Agent Work Loop</a><small>4 min</small></li>
 </ol>
 
 </dialog>
@@ -145,19 +145,19 @@ import { Icon } from '@astrojs/starlight/components';
 <section class="chap" data-section="production" data-total="2">
 <img class="chap__art" src="sections/production.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Produksi
+### Production
 
-<p class="chap__desc">Mengevaluasi agent, menjaga biaya, dan menahan loop yang lepas kendali.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__desc">Evaluating agents, keeping costs down, and stopping runaway loops.</p>
+<p class="chap__meta">2 chapters · about 5 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 2 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Produksi">
-<form method="dialog" class="chap__dialog-head"><strong>Produksi</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Production chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Production</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="production/agent-evals/" title="Mengukur agent lewat kumpulan tugas dengan hasil yang bisa dicek, menghitung tingkat keberhasilan dan jumlah langkah, lalu membandingkan dua versi.">Mengevaluasi Agent</a><small>3 mnt</small></li>
-<li><a href="production/cost-reliability/" title="Menjaga agent tetap murah dan stabil lewat anggaran langkah dan token, deteksi loop yang berulang, dan retry dengan jeda yang bertambah.">Biaya dan Keandalan</a><small>3 mnt</small></li>
+<li><a href="production/agent-evals/" title="Measure an agent with a set of tasks that have checkable results, compute the success rate and the number of steps, then compare two versions.">Evaluating Agents</a><small>3 min</small></li>
+<li><a href="production/cost-reliability/" title="Keep an agent cheap and stable through step and token budgets, detection of repeating loops, and retries with growing delays.">Cost and Reliability</a><small>3 min</small></li>
 </ol>
 
 </dialog>
@@ -170,11 +170,11 @@ import { Icon } from '@astrojs/starlight/components';
 
 <div class="home-sample__text">
 
-## Seperti ini isi babnya
+## What a chapter looks like
 
-Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
+Every chapter has examples you can run, with their output.
 
-<a class="sample-link" href="safety/permissions/">Dari bab Izin dan Persetujuan</a>
+<a class="sample-link" href="safety/permissions/">From the chapter Permissions and Sandboxes</a>
 
 </div>
 
@@ -182,52 +182,52 @@ Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
 
 </div>
 
-## Cocok untuk siapa
+## Who this is for
 
 <div class="fit">
-<div><Icon name="open-book" /><strong>Cocok untuk</strong><ul><li>Developer yang mulai memberi tugas ke coding agent</li><li>Yang ingin membangun agent sendiri</li><li>Yang bertanggung jawab atas hasil kerja agent</li></ul></div>
-<div><Icon name="setting" /><strong>Perlu disiapkan</strong><ul><li>JavaScript dasar dan Node.js 22 ke atas</li><li>Pernah memakai chatbot atau coding agent</li><li>API key nggak perlu, model di contoh ditiru</li></ul></div>
-<div><Icon name="approve-check" /><strong>Setelah selesai</strong><ul><li>Paham komponen dan batas sebuah agent</li><li>Bisa merancang izin dan verifikasi</li><li>Bisa mengukur agent dengan eval</li></ul></div>
+<div><Icon name="open-book" /><strong>Good for</strong><ul><li>Developers who are starting to hand work to coding agents</li><li>Anyone who wants to build their own agent</li><li>People who are responsible for an agent's work</li></ul></div>
+<div><Icon name="setting" /><strong>What you need</strong><ul><li>Basic JavaScript and Node.js 22 or newer</li><li>You have used a chatbot or a coding agent before</li><li>No API key needed, the models in the examples are simulated</li></ul></div>
+<div><Icon name="approve-check" /><strong>When you finish</strong><ul><li>Understand an agent's parts and limits</li><li>Design permissions and verification</li><li>Measure an agent with evals</li></ul></div>
 </div>
 
-## Jalur belajar
+## Learning path
 
 <ol class="path">
-<li><strong>Mulai</strong><span><a href="getting-started/workflow-vs-agent/">Workflow atau Agent</a><a href="getting-started/anatomy/">Anatomi Sebuah Agent</a></span></li>
-<li><strong>Konteks</strong><span><a href="context/context-engineering/">Context Engineering</a><a href="context/memory-compaction/">Memori dan Kompaksi</a><a href="context/retrieval-basics/">Mengambil Konteks dengan Retrieval</a></span></li>
-<li><strong>Tool</strong><span><a href="tools/designing-tools/">Merancang Tool</a><a href="tools/tool-results/">Hasil Tool dan Error</a><a href="tools/structured-output/">Keluaran Terstruktur dan Validasi</a></span></li>
-<li><strong>Izin dan Keamanan</strong><span><a href="safety/permissions/">Izin dan Sandbox</a><a href="safety/prompt-injection/">Prompt Injection di Agent</a><a href="safety/human-in-the-loop/">Persetujuan Manusia untuk Tindakan Berisiko</a></span></li>
-<li><strong>Alur Kerja</strong><span><a href="workflow/task-brief/">Menulis Tugas untuk Agent</a><a href="workflow/verification/">Memverifikasi Hasil Agent</a><a href="workflow/planning-loops/">Rencana dan Loop Kerja Agent</a></span></li>
-<li><strong>Produksi</strong><span><a href="production/agent-evals/">Mengevaluasi Agent</a><a href="production/cost-reliability/">Biaya dan Keandalan</a></span></li>
+<li><strong>Getting started</strong><span><a href="getting-started/workflow-vs-agent/">Workflow or Agent</a><a href="getting-started/anatomy/">The Anatomy of an Agent</a></span></li>
+<li><strong>Context</strong><span><a href="context/context-engineering/">Context Engineering</a><a href="context/memory-compaction/">Memory and Compaction</a><a href="context/retrieval-basics/">Fetching Context with Retrieval</a></span></li>
+<li><strong>Tool</strong><span><a href="tools/designing-tools/">Designing Tools</a><a href="tools/tool-results/">Tool Results and Errors</a><a href="tools/structured-output/">Structured Output and Validation</a></span></li>
+<li><strong>Permissions and safety</strong><span><a href="safety/permissions/">Permissions and Sandboxes</a><a href="safety/prompt-injection/">Prompt Injection in Agents</a><a href="safety/human-in-the-loop/">Human Approval for Risky Actions</a></span></li>
+<li><strong>Workflow</strong><span><a href="workflow/task-brief/">Writing Tasks for Agents</a><a href="workflow/verification/">Verifying an Agent's Work</a><a href="workflow/planning-loops/">Plans and the Agent Work Loop</a></span></li>
+<li><strong>Production</strong><span><a href="production/agent-evals/">Evaluating Agents</a><a href="production/cost-reliability/">Cost and Reliability</a></span></li>
 </ol>
 
-## Cara belajar di sini
+## How learning works here
 
 <div class="how">
-<div><Icon name="document" /><strong>Bab pendek</strong><span>Rata-rata 3 menit per bab</span></div>
-<div><Icon name="laptop" /><strong>Bisa dicoba</strong><span>Contoh jalan di komputermu</span></div>
-<div><Icon name="approve-check" /><strong>Output dicek</strong><span>Cocokkan hasil baris demi baris</span></div>
-<div><Icon name="star" /><strong>Progres tersimpan</strong><span>Centang bab di browsermu</span></div>
+<div><Icon name="document" /><strong>Short chapters</strong><span>About 3 minutes each</span></div>
+<div><Icon name="laptop" /><strong>Runnable</strong><span>Examples run on your computer</span></div>
+<div><Icon name="approve-check" /><strong>Output checked</strong><span>Compare results line by line</span></div>
+<div><Icon name="star" /><strong>Progress saved</strong><span>Finished chapters get a tick in your browser</span></div>
 </div>
 
-## Pertanyaan umum
+## FAQ
 
 <div class="faq">
 <details>
-<summary>Perlu API key?</summary>
-<p>Nggak. Model di contoh ditiru dengan skenario tetap, jadi hasilnya bisa dicocokkan baris demi baris.</p>
+<summary>Do I need an API key?</summary>
+<p>No. The models in the examples are imitated with fixed scenarios, so the output can be matched line by line.</p>
 </details>
 <details>
-<summary>Bedanya dengan Learn LLM?</summary>
-<p>Learn LLM membahas model dan cara memanggilnya. Di sini fokusnya agent: konteks, tool, izin, verifikasi, dan eval.</p>
+<summary>How is this different from Learn LLM?</summary>
+<p>Learn LLM covers models and how to call them. Here the focus is agents: context, tools, permissions, verification, and evals.</p>
 </details>
 <details>
-<summary>Apa isinya cepat basi?</summary>
-<p>Framework agent berubah tiap bulan, jadi bagian ini membahas konsep yang bertahan, bukan satu produk.</p>
+<summary>Will this go out of date quickly?</summary>
+<p>Agent frameworks change every month, so this course covers the concepts that last, not one product.</p>
 </details>
 </div>
 
 <div class="cta">
-<div><strong>Mulai dari bab 1</strong><span>Workflow atau Agent</span></div>
-<a href="getting-started/workflow-vs-agent/">Buka bab</a>
+<div><strong>Start with chapter 1</strong><span>Workflow or Agent</span></div>
+<a href="getting-started/workflow-vs-agent/">Open chapter</a>
 </div>

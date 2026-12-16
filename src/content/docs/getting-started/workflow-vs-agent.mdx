@@ -1,19 +1,19 @@
 ---
-title: Workflow atau Agent
-description: Beda program yang langkahnya ditentukan kode dan agent yang langkahnya dipilih model, serta cara memutuskan mana yang kamu butuhkan.
+title: "Workflow or Agent"
+description: "The difference between a program whose steps are set by code and an agent whose steps are chosen by a model, and how to decide which one you need."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Dua program bisa sama-sama memanggil model bahasa, tapi hanya satu yang pantas disebut agent. Bedanya ada di siapa yang menentukan langkah berikutnya: kodemu atau modelnya.
+Two programs can both call a language model, but only one deserves to be called an agent. The difference is who decides the next step: your code or the model.
 
-![Ilustrasi untuk bab Workflow atau Agent](../../../assets/chapter-art/getting-started-workflow-vs-agent.svg)
+![Illustration for the chapter Workflow or Agent](../../../assets/chapter-art/getting-started-workflow-vs-agent.svg)
 
-## Workflow: kode yang mengatur langkah
+## Workflow: code sets the steps
 
-Di workflow, urutan langkah sudah kamu tulis di depan. Model (atau fungsi biasa) cuma mengisi tiap langkah. Program selalu berjalan lewat jalur yang sama, jadi hasilnya mudah ditebak dan mudah dites. Contoh di bawah memakai tiga fungsi biasa sebagai pengganti pemanggilan model.
+In a workflow, the order of steps is written ahead of time. The model (or an ordinary function) only fills in each step. The program always follows the same path, so the result is predictable and easy to test. The example below uses three ordinary functions in place of model calls.
 
 ```js
 // A workflow: the code decides the order of the steps
@@ -31,9 +31,9 @@ console.log(result);
 HELLO AGENT!
 ```
 
-## Agent: model yang memilih langkah
+## Agent: the model chooses the steps
 
-Di agent, model melihat tugas dan hasil langkah sebelumnya, lalu memilih sendiri aksi berikutnya, termasuk kapan berhenti. Kodemu menjalankan aksi itu dan mengembalikan hasilnya ke model. Model di bawah ditiru dengan skenario tetap supaya outputnya selalu sama, tapi bentuk loop-nya sama dengan agent sungguhan.
+In an agent, the model sees the task and the results of earlier steps, then chooses the next action itself, including when to stop. Your code runs that action and returns the result to the model. The model below is imitated with a fixed scenario so the output is always the same, but the shape of the loop is the same as a real agent.
 
 ```js
 // An agent: the model picks each next action
@@ -66,21 +66,21 @@ count_words -> 4
 answer: The notes have 4 words.
 ```
 
-Jumlah langkah agent nggak diketahui di awal. Itu sumber kekuatannya, sekaligus sumber risikonya: kamu nggak bisa memastikan urutan yang akan terjadi, hanya bisa membatasi apa yang boleh terjadi.
+The number of agent steps isn't known at the start. That is the source of its power, and also of its risk: you can't be sure of the order that will happen, you can only limit what is allowed to happen.
 
-## Kapan memilih yang mana
+## Which one to choose
 
-Mulai dari yang paling sederhana. Kalau langkahnya bisa kamu tuliskan semua di depan, pakai workflow. Kalau kamu bisa menebak jawabannya dengan satu panggilan model, nggak perlu loop sama sekali. Agent baru masuk akal saat tugasnya terbuka: jumlah langkahnya bergantung pada apa yang ditemukan di tengah jalan, misalnya memperbaiki bug di repo yang belum pernah kamu lihat.
+Start with the simplest. If you can write out all the steps ahead of time, use a workflow. If you can guess the answer with a single model call, you don't need a loop at all. An agent only makes sense when the task is open-ended: the number of steps depends on what turns up along the way, for example fixing a bug in a repo you have never seen.
 
-Tiga pertanyaan membantu memutuskan. Apakah langkahnya bisa ditulis di depan? Kalau bisa, workflow. Apakah salah langkah bisa dipulihkan, misalnya lewat tes atau git? Kalau nggak bisa, beri batas ketat atau jangan pakai agent. Apakah nilai hasilnya sepadan dengan biaya dan waktunya? Agent bisa memakai puluhan panggilan model untuk satu tugas.
+Three questions help you decide. Can the steps be written ahead of time? If yes, a workflow. Can a wrong step be recovered, for example through tests or git? If not, give it tight limits or don't use an agent. Is the value of the result worth the cost and time? An agent can use dozens of model calls for one task.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Tanyakan ke diri sendiri sebelum memberi tugas: apa yang paling buruk bisa terjadi kalau agent salah langkah? Kalau jawabannya "file hilang", pastikan perubahan ada di git dulu dengan `git status`.
+<Aside type="tip" title="If an AI agent does the work">
+Ask yourself before handing over a task: what is the worst that could happen if the agent takes a wrong step? If the answer is "lost files", make sure the changes are in git first with `git status`.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Workflow punya langkah tetap dari kode, agent memilih langkah lewat model.
-- Agent berarti loop: model memilih aksi, kode menjalankannya, hasilnya kembali ke model.
-- Urutan langkah agent nggak bisa ditebak, jadi yang bisa kamu atur cuma batas aksinya.
-- Pilih yang paling sederhana: satu panggilan, lalu workflow, baru agent.
+- A workflow has fixed steps from code, and an agent chooses steps through a model.
+- An agent means a loop: the model chooses an action, the code runs it, and the result goes back to the model.
+- The order of an agent's steps can't be predicted, so all you can control is the limits on its actions.
+- Pick the simplest option: one call, then a workflow, then an agent.

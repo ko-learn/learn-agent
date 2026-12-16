@@ -1,98 +1,98 @@
 ---
-title: Rencana dan Loop Kerja Agent
-description: Memahami loop dasar agent dari berpikir, bertindak, dan mengamati, kenapa rencana tertulis membantu, dan batas langkah yang mencegah agent berputar tanpa akhir.
+title: "Plans and the Agent Work Loop"
+description: "Understand the basic agent loop of think, act, and observe, why a written plan helps, and the step limit that stops an agent from spinning forever."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Di balik semua agent ada satu pola sederhana: ulangi "putuskan langkah, jalankan, lihat hasil" sampai tugasnya selesai. Memahami loop ini membuatmu tahu di mana agent bisa tersesat.
+Behind every agent is one simple pattern: repeat "decide a step, run it, look at the result" until the task is done. Understanding this loop tells you where an agent can get lost.
 
-![Ilustrasi untuk bab Rencana dan Loop Kerja Agent](../../../assets/chapter-art/workflow-planning-loops.svg)
+![Illustration for the chapter Plans and the Agent Work Loop](../../../assets/chapter-art/workflow-planning-loops.svg)
 
-## Loop dasarnya
+## The basic loop
 
-Setiap putaran, model menerima riwayat sejauh ini lalu memilih tindakan: memanggil alat atau menyatakan selesai. Program menjalankan alat itu, menambahkan hasilnya ke riwayat, dan memulai putaran berikutnya. Model sendiri nggak menjalankan apa pun. Programmu yang melakukannya.
+Every round, the model receives the history so far and picks an action: call a tool or say it is done. The program runs the tool, adds the result to the history, and starts the next round. The model itself runs nothing. Your program does.
 
-![Loop dasar agent](../../../assets/diagrams/agent-loop.svg)
+![The basic agent loop](../../../assets/diagrams/agent-loop.svg)
 
 ```js
 const script = [
   { tool: 'listFiles' },
   { tool: 'readFile', arg: 'config.json' },
-  { done: 'Konfigurasi sudah dibaca.' },
+  { done: 'The config has been read.' },
 ];
 let step = 0;
 const fakeModel = () => script[step++];
 
 const tools = {
   listFiles: () => ['config.json', 'app.js'],
-  readFile: (name) => `isi dari ${name}`,
+  readFile: (name) => `contents of ${name}`,
 };
 
 const history = [];
 for (let turn = 1; turn <= 5; turn++) {
   const action = fakeModel();
   if (action.done) {
-    console.log('selesai:', action.done);
+    console.log('done:', action.done);
     break;
   }
   const result = tools[action.tool](action.arg);
   history.push({ action, result });
-  console.log(`putaran ${turn}:`, action.tool, '->', JSON.stringify(result));
+  console.log(`round ${turn}:`, action.tool, '->', JSON.stringify(result));
 }
 ```
 
 ```text
-putaran 1: listFiles -> ["config.json","app.js"]
-putaran 2: readFile -> "isi dari config.json"
-selesai: Konfigurasi sudah dibaca.
+round 1: listFiles -> ["config.json","app.js"]
+round 2: readFile -> "contents of config.json"
+done: The config has been read.
 ```
 
-Tiga putaran: dua panggilan alat, lalu pernyataan selesai. Model di sini disimulasikan, tapi bentuk loopnya sama dengan agent sungguhan.
+Three rounds: two tool calls, then a statement that it is done. The model here is simulated, but the shape of the loop is the same as a real agent.
 
-## Batas langkah
+## The step limit
 
-Perhatikan `turn <= 5`. Tanpa batas, agent yang bingung bisa mengulang tindakan yang sama tanpa henti, dan setiap putaran memakan biaya. Tetapkan batas langkah dan batas biaya, dan tentukan apa yang terjadi saat batas tercapai: berhenti dan lapor, bukan lanjut diam-diam.
+Note `turn <= 5`. Without a limit, a confused agent can repeat the same action without end, and every round costs money. Set a step limit and a cost limit, and decide what happens when the limit is reached: stop and report, not carry on quietly.
 
-## Rencana tertulis
+## A written plan
 
-Untuk tugas panjang, minta agent menulis rencana singkat di awal, lalu mencentang langkah yang selesai. Rencana itu menjaga fokus saat riwayat memanjang, dan memberimu titik untuk menyetujui atau mengoreksi sebelum pekerjaan besar dimulai.
+For a long task, ask the agent to write a short plan at the start, then tick off the steps that are done. The plan keeps focus as the history grows, and gives you a point to approve or correct before the big work begins.
 
 ```text title="Rencana"
-1. Baca konfigurasi dan tes yang ada.
-2. Tulis tes yang gagal untuk bug-nya.
-3. Perbaiki fungsi di src/price.js.
-4. Jalankan seluruh tes.
-5. Ringkas perubahan.
+1. Read the config and the existing tests.
+2. Write a failing test for the bug.
+3. Fix the function in src/price.js.
+4. Run the whole test suite.
+5. Summarize the changes.
 ```
 
-Rencana lima baris itu mudah kamu tinjau dalam hitungan detik. Kalau langkah dua nggak ada atau langkah tiga menyentuh berkas yang nggak berhubungan, kamu tahu harus mengoreksi sebelum ada yang berubah.
+A five-line plan is easy for you to review in seconds. If step two is missing or step three touches an unrelated file, you know to correct it before anything changes.
 
-## Tanda loop yang sehat
+## Signs of a healthy loop
 
-Loop yang sehat punya kemajuan terukur: tiap putaran mengubah sesuatu atau mempelajari sesuatu yang baru. Waspadai tanda berputar: panggilan alat identik berulang, galat yang sama muncul lagi dan lagi, atau agent meminta maaf lalu mencoba hal yang sama. Itu saatnya menghentikan dan memberi petunjuk baru.
+A healthy loop makes measurable progress: every round changes something or learns something new. Watch for signs of spinning: identical tool calls repeating, the same error showing up again and again, or the agent apologizing and then trying the same thing. That is the time to stop it and give a new hint.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Pastikan loop agent punya batas langkah dan anggaran biaya, dan bahwa langkah yang berisiko (menghapus, mengirim, membayar) menunggu persetujuanmu. Baca rencananya sebelum ia mulai mengubah berkas.
+<Aside type="tip" title="If an AI agent does the work">
+Make sure the agent's loop has a step limit and a cost budget, and that risky steps (deleting, sending, paying) wait for your approval. Read the plan before it starts changing files.
 </Aside>
 
-## Kapan agent perlu bertanya
+## When an agent should ask
 
-Agent yang baik tahu kapan berhenti dan bertanya. Kalau permintaan ambigu, misalnya "perbaiki halaman login" tanpa tahu halaman mana atau apa yang rusak, menebak sering lebih mahal daripada satu pertanyaan. Beri aturan jelas: bertanya saat ada dua tafsiran yang berbeda jauh, atau saat langkah berikutnya nggak bisa dibatalkan. Untuk hal kecil yang bisa dibatalkan, lebih baik lanjut dan mencatat asumsinya.
+A good agent knows when to stop and ask. If a request is ambiguous, for example "fix the login page" without saying which page or what is broken, guessing is often more expensive than one question. Give clear rules: ask when there are two interpretations that differ a lot, or when the next step can't be undone. For small things that can be undone, it is better to carry on and note the assumption.
 
-## Mencatat apa yang terjadi
+## Keeping a record of what happened
 
-Simpan jejak tiap putaran: tindakan, argumen, hasil ringkas, dan waktu. Jejak ini ialah alat debugging terpenting untuk agent. Saat hasil akhirnya aneh, kamu bisa membaca jejak itu dan menemukan putaran tempat agent mulai menyimpang, alih-alih menebak dari jawaban akhirnya saja. Jejak yang sama berguna untuk menghitung biaya dan untuk membuat tes dari kasus nyata.
+Save a trace of every round: the action, the arguments, a short result, and the time. This trace is the most important debugging tool for agents. When the final result is odd, you can read the trace and find the round where the agent started to drift, instead of guessing from the final answer alone. The same trace is useful for counting cost and for making tests from real cases.
 
-## Menyimpan hasil antar-putaran
+## Keeping results between rounds
 
-Hasil alat yang panjang, seperti isi berkas besar atau keluaran tes yang berlembar-lembar, cepat memenuhi konteks. Ringkas hasil itu sebelum menambahkannya ke riwayat, atau simpan ke berkas dan hanya sisipkan rujukannya. Dengan begitu putaran ke-30 masih punya ruang untuk berpikir, dan biaya per putaran nggak membengkak seiring riwayat yang tumbuh.
+Long tool results, like the contents of a big file or pages of test output, fill the context quickly. Summarize the result before adding it to the history, or save it to a file and insert only a reference. That way round 30 still has room to think, and the cost per round doesn't balloon as the history grows.
 
-## Ringkasan
+## Summary
 
-- Agent ialah loop: putuskan, jalankan alat, tambahkan hasil ke riwayat, ulangi.
-- Programmu yang menjalankan alat, bukan model.
-- Selalu pasang batas langkah dan biaya, dan tentukan perilaku saat batas tercapai.
-- Rencana tertulis menjaga fokus dan memberimu titik untuk mengoreksi lebih awal.
+- An agent is a loop: decide, run a tool, add the result to the history, repeat.
+- Your program runs the tools, not the model.
+- Always set step and cost limits, and decide the behavior when a limit is reached.
+- A written plan keeps focus and gives you a point to correct things early.

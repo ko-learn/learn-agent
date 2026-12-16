@@ -1,19 +1,19 @@
 ---
-title: Hasil Tool dan Error
-description: Memangkas output tool yang besar dengan menyisakan awal dan akhir, memberi tahu model bagian mana yang terpotong, dan memulihkan error.
+title: "Tool Results and Errors"
+description: "Trim large tool output by keeping the start and the end, tell the model which part was cut, and recover from errors."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Hasil tool masuk ke context window sama seperti pesan lain. Satu perintah yang mencetak sepuluh ribu baris log bisa mengusir semua hal penting dari context dalam satu putaran. Mengatur hasil tool sama pentingnya dengan merancang tool-nya.
+A tool result goes into the context window just like any other message. One command that prints ten thousand lines of logs can push everything important out of the context in a single round. Managing tool results matters as much as designing the tools.
 
-![Ilustrasi untuk bab Hasil Tool dan Error](../../../assets/chapter-art/tools-tool-results.svg)
+![Illustration for the chapter Tool Results and Errors](../../../assets/chapter-art/tools-tool-results.svg)
 
-## Pangkas dengan jujur
+## Trim honestly
 
-Strategi umum ialah menyisakan bagian awal dan akhir, lalu menulis jelas bahwa ada bagian yang dibuang. Awal biasanya memuat konteks, dan akhir memuat hasil atau error terakhir. Kata "jelas" penting: kalau pemotongan nggak diberi tanda, model mengira ia melihat seluruh output dan bisa mengambil kesimpulan keliru dari data yang nggak lengkap.
+A common strategy is to keep the beginning and the end, and say clearly that a part was dropped. The beginning usually holds the context, and the end holds the result or the last error. The word "clearly" matters: if the cut isn't marked, the model thinks it saw the whole output and can draw the wrong conclusion from incomplete data.
 
 ```js
 function truncate(text, maxLines) {
@@ -39,13 +39,13 @@ line 99
 line 100
 ```
 
-Pesan di tengah memberi tahu model apa yang bisa dilakukan berikutnya: meminta rentang tertentu. Cara ini lebih baik daripada memotong diam-diam, dan jauh lebih murah daripada memasukkan seluruh log.
+The message in the middle tells the model what it can do next: ask for a specific range. That is better than cutting silently, and much cheaper than including the whole log.
 
-Aturan praktis untuk batasnya: sisakan cukup baris agar error terakhir hampir selalu ikut terlihat, dan tetapkan batas yang sama di semua tool supaya perilakunya mudah ditebak. Kalau hasilnya berupa data terstruktur seperti daftar, lebih baik ringkas per item daripada memotong di tengah satu item. Dan simpan versi lengkapnya di file sementara, sehingga agent bisa membukanya lagi dengan perintah baca yang menyebut rentang baris.
+A practical rule for the limit: keep enough lines that the last error almost always stays visible, and set the same limit on every tool so behavior is predictable. If the result is structured data like a list, it is better to summarize per item than to cut in the middle of one item. And keep the full version in a temporary file, so the agent can open it again with a read command that names a line range.
 
-## Error sebagai hasil
+## Errors as results
 
-Saat tool gagal, jangan hentikan agent dengan exception. Kembalikan error sebagai hasil biasa, lengkap dengan petunjuk. Model sering bisa memulihkan diri: ia menyadari path-nya salah, lalu mencoba lagi dengan path yang benar. Bedakan juga error yang bisa dicoba ulang, seperti timeout sementara, dari error yang pasti gagal lagi, seperti file yang memang nggak ada.
+When a tool fails, don't stop the agent with an exception. Return the error as an ordinary result, with a hint. The model can often recover: it notices the path was wrong, then tries again with the right one. Also tell apart errors that can be retried, like a temporary timeout, from errors that are certain to fail again, like a file that really doesn't exist.
 
 ```js
 function readFile(path, files) {
@@ -76,15 +76,15 @@ console.log(readFile('missing.txt', files));
 }
 ```
 
-Field `hint` mengubah jalan buntu menjadi langkah berikutnya. Tanpa itu, model cenderung mengulang panggilan yang sama atau mengarang isi file.
+The `hint` field turns a dead end into a next step. Without it, the model tends to repeat the same call or make up the contents of the file.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent tampak berputar-putar di perintah yang gagal, baca output error aslinya. Sering kali pesan errornya terpotong atau terlalu samar. Jalankan perintah itu sendiri di terminal dan lihat apakah informasi yang kamu dapat lebih jelas daripada yang diterima agent.
+<Aside type="tip" title="If an AI agent does the work">
+If the agent seems to go in circles on a failing command, read the original error output. Often the error message is cut off or too vague. Run the command yourself in a terminal and see whether the information you get is clearer than what the agent received.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Output besar memakan context, jadi pangkas dengan menyisakan awal dan akhir.
-- Tandai dengan jelas bagian yang dibuang dan beri cara melihatnya.
-- Kembalikan error sebagai hasil biasa supaya model bisa memulihkan diri.
-- Tambahkan petunjuk pada error agar model punya langkah berikutnya.
+- Large output eats context, so trim it by keeping the start and the end.
+- Clearly mark the part that was dropped and give a way to see it.
+- Return errors as ordinary results so the model can recover.
+- Add a hint to errors so the model has a next step.

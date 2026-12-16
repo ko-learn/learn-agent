@@ -1,25 +1,25 @@
 ---
-title: Merancang Tool
-description: Cara menulis nama, deskripsi, dan validasi input tool supaya model memakainya dengan benar, dan pesan error yang membantu model memperbaiki diri.
+title: "Designing Tools"
+description: "How to write a tool's name, description, and input validation so the model uses it correctly, and error messages that help the model correct itself."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Model nggak pernah melihat kode tool-mu. Ia hanya membaca nama, deskripsi, dan skema inputnya. Karena itu desain tool sebagian besar ialah desain tulisan: seberapa jelas kamu menjelaskan apa yang bisa dilakukan tool itu.
+The model never sees your tool's code. It only reads the name, the description, and the input schema. That makes tool design mostly a writing job: how clearly you explain what the tool can do.
 
-![Ilustrasi untuk bab Merancang Tool](../../../assets/chapter-art/tools-designing-tools.svg)
+![Illustration for the chapter Designing Tools](../../../assets/chapter-art/tools-designing-tools.svg)
 
-## Nama dan deskripsi yang jelas
+## A clear name and description
 
-Nama tool sebaiknya berupa kata kerja plus objek, seperti `read_file` atau `search_orders`. Hindari nama samar seperti `process` atau `handle`. Deskripsi menjawab tiga hal: apa yang dilakukan tool, kapan dipakai, dan kapan jangan dipakai. Contoh input pada deskripsi properti sangat membantu, karena model meniru format yang ia lihat.
+A tool name should be a verb plus an object, like `read_file` or `search_orders`. Avoid vague names like `process` or `handle`. The description answers three things: what the tool does, when to use it, and when not to use it. Example inputs in a property's description help a lot, because the model copies the format it sees.
 
-Satu tool yang melakukan satu hal selalu lebih mudah dipakai daripada satu tool serbaguna dengan banyak mode. Kalau kamu tergoda membuat `file_op` dengan parameter `action`, pecah jadi `read_file`, `write_file`, dan `delete_file`. Selain lebih jelas bagi model, kamu juga bisa memberi izin berbeda untuk tiap tool, misalnya membaca bebas tapi menghapus harus disetujui.
+A tool that does one thing is always easier to use than one all-purpose tool with many modes. If you are tempted to build `file_op` with an `action` parameter, split it into `read_file`, `write_file`, and `delete_file`. Besides being clearer to the model, you can also give each tool different permissions, for example reading freely but requiring approval to delete.
 
-## Validasi di sisi kode
+## Validation on the code side
 
-Jangan percaya input dari model begitu saja. Model bisa salah tipe, melewatkan field, atau mengarang parameter. Validasi di kodemu, lalu kembalikan pesan error yang menyebut apa yang salah dan bagaimana memperbaikinya. Pesan seperti "invalid input" membuat model menebak, tapi pesan yang spesifik biasanya langsung memperbaiki panggilan berikutnya.
+Don't trust input from the model blindly. The model can get a type wrong, skip a field, or invent a parameter. Validate in your code, then return an error message that says what went wrong and how to fix it. A message like "invalid input" makes the model guess, but a specific message usually fixes the next call straight away.
 
 ```js
 const readFileTool = {
@@ -56,19 +56,19 @@ console.log(validate(readFileTool, {}));
 [ 'missing required field "path" (string)' ]
 ```
 
-Daftar error dikembalikan sekaligus, bukan satu per satu, supaya model bisa memperbaiki semuanya dalam satu putaran berikutnya. Bagian `unknown field` mencegah model mengarang parameter yang diam-diam diabaikan.
+The list of errors is returned all at once, not one by one, so the model can fix everything in the next round. The `unknown field` part stops the model from inventing parameters that would be quietly ignored.
 
-## Satu tool, satu tanggung jawab
+## One tool, one responsibility
 
-Ada satu aturan lagi yang menghemat banyak masalah: buat tool yang aman diulang. Kalau model memanggil `create_user` dua kali karena ragu, apakah hasilnya dua user? Tool yang idempoten, yang hasilnya sama walau dipanggil berkali-kali, jauh lebih aman untuk dipakai agent.
+One more rule saves a lot of trouble: make tools that are safe to repeat. If the model calls `create_user` twice because it hesitated, do you end up with two users? An idempotent tool, whose result is the same however many times it is called, is much safer for an agent to use.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Saat agent memasang tool baru, entah lewat MCP atau konfigurasi, baca deskripsi dan skemanya sendiri. Cari tool yang bisa menulis, menghapus, atau mengirim sesuatu ke luar, dan putuskan apakah tool itu perlu disetujui manual sebelum dipakai.
+<Aside type="tip" title="If an AI agent does the work">
+When an agent installs a new tool, whether through MCP or configuration, read its description and schema yourself. Look for tools that can write, delete, or send something out, and decide whether the tool needs manual approval before it is used.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Model hanya melihat nama, deskripsi, dan skema, jadi tulis dengan jelas.
-- Satu tool untuk satu hal, dengan nama kata kerja plus objek.
-- Validasi input di kode dan kembalikan error yang spesifik beserta cara memperbaikinya.
-- Utamakan tool yang idempoten supaya aman dipanggil ulang.
+- The model only sees the name, description, and schema, so write them clearly.
+- One tool for one thing, named with a verb plus an object.
+- Validate input in code and return a specific error along with how to fix it.
+- Prefer idempotent tools so they are safe to call again.

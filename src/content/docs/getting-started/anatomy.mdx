@@ -1,21 +1,21 @@
 ---
-title: Anatomi Sebuah Agent
-description: Lima komponen yang membentuk agent, yaitu model, tool, loop, context, dan batas, ditulis sebagai satu fungsi kecil yang bisa kamu jalankan.
+title: "The Anatomy of an Agent"
+description: "The five parts that make up an agent, which are the model, tools, loop, context, and limits, written as one small function you can run."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Semua agent, dari yang sederhana sampai coding agent besar, tersusun dari komponen yang sama. Kalau kamu hafal komponennya, produk agent baru apa pun jadi mudah dibaca.
+Every agent, from a simple one to a large coding agent, is built from the same parts. Once you know the parts by heart, any new agent product becomes easy to read.
 
-![Ilustrasi untuk bab Anatomi Sebuah Agent](../../../assets/chapter-art/getting-started-anatomy.svg)
+![Illustration for the chapter The Anatomy of an Agent](../../../assets/chapter-art/getting-started-anatomy.svg)
 
-## Lima komponen
+## Five parts
 
-Model memutuskan aksi berikutnya. Tool ialah fungsi yang boleh dipanggil model, misalnya membaca file atau menjalankan perintah. Loop mengulang siklus "model memilih, kode menjalankan" sampai selesai. Context berisi seluruh riwayat pesan yang dikirim ke model di setiap putaran. Batas ialah aturan yang menghentikan agent: jumlah langkah maksimum, daftar tool yang diizinkan, dan izin dari manusia.
+The model decides the next action. A tool is a function the model may call, for example reading a file or running a command. The loop repeats the cycle "the model chooses, the code runs it" until the work is done. The context holds the whole message history sent to the model on every round. The limits are the rules that stop the agent: a maximum number of steps, a list of allowed tools, and permission from a human.
 
-Fungsi `runAgent` di bawah memuat kelimanya. Perhatikan bahwa model nggak pernah menjalankan apa pun sendiri. Ia hanya mengembalikan teks yang menyebut tool dan inputnya, lalu kodemu yang memutuskan apakah aksi itu benar-benar dijalankan.
+The `runAgent` function below holds all five. Notice that the model never runs anything itself. It only returns text that names a tool and its input, and your code decides whether that action is actually carried out.
 
 ```js
 function runAgent({ model, tools, task, maxSteps = 5 }) {
@@ -46,13 +46,13 @@ console.log(runAgent({ model, tools, task: 'What files are here?' }));
 { answer: 'Found: README.md, index.js', steps: 2 }
 ```
 
-## Satu putaran, langkah demi langkah
+## One round, step by step
 
-Ikuti kode di atas. Putaran pertama, model melihat satu pesan dari pengguna dan memilih `list_files`. Kode menjalankan tool itu dan menambahkan hasilnya ke `messages`. Putaran kedua, model melihat tiga pesan: tugas, aksinya sendiri, dan hasil tool. Kali ini ia punya cukup informasi, jadi memilih `finish`. Model nggak punya ingatan di antara dua panggilan. Satu-satunya "ingatannya" ialah array `messages` yang kamu kirim ulang setiap kali.
+Follow the code above. In the first round, the model sees one message from the user and chooses `list_files`. The code runs that tool and adds the result to `messages`. In the second round, the model sees three messages: the task, its own action, and the tool result. This time it has enough information, so it chooses `finish`. The model has no memory between two calls. Its only "memory" is the `messages` array that you send again every time.
 
-## Batas yang menyelamatkan
+## Limits that save you
 
-Sekarang bayangkan modelnya bingung dan terus memanggil tool yang sama. Tanpa batas, loop itu jalan selamanya dan menghabiskan uangmu. Parameter `maxSteps` memotongnya. Contoh berikut memakai model yang nggak pernah selesai.
+Now imagine the model gets confused and keeps calling the same tool. With no limit, the loop runs forever and burns your money. The `maxSteps` parameter cuts it off. The example below uses a model that never finishes.
 
 ```js
 function runAgent({ model, tools, task, maxSteps = 5 }) {
@@ -76,16 +76,16 @@ console.log(runAgent({ model: stuckModel, tools, task: 'Never ends', maxSteps: 3
 { answer: null, steps: 3, reason: 'step limit reached' }
 ```
 
-Perhatikan juga tool yang nggak dikenal. Kode mengembalikan pesan error sebagai hasil tool, bukan melempar exception, sehingga model punya kesempatan memperbaiki dirinya di putaran berikutnya.
+Notice the unknown tool as well. The code returns an error message as the tool result instead of throwing an exception, so the model has a chance to correct itself in the next round.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Cari tahu batas apa yang aktif di agent yang kamu pakai: berapa langkah maksimum, tool apa yang bisa dipanggil tanpa bertanya, dan di mana log aksinya. Kalau agent punya riwayat aksi, baca daftar perintah yang dijalankan, bukan hanya ringkasan akhirnya.
+<Aside type="tip" title="If an AI agent does the work">
+Find out which limits are active in the agent you use: how many steps at most, which tools it can call without asking, and where its action log is. If the agent keeps a history of actions, read the list of commands that were run, not only the final summary.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Agent tersusun dari model, tool, loop, context, dan batas.
-- Model hanya mengusulkan aksi, kodemulah yang menjalankannya.
-- Context ialah riwayat pesan yang tumbuh di setiap putaran.
-- Batas langkah dan daftar tool mencegah loop yang lepas kendali.
-- Error dari tool dikembalikan sebagai hasil supaya model bisa memperbaiki langkahnya.
+- An agent is made of a model, tools, a loop, context, and limits.
+- The model only proposes actions, and your code is what runs them.
+- The context is the message history that grows every round.
+- A step limit and a tool list prevent a runaway loop.
+- Tool errors are returned as results so the model can correct its next step.

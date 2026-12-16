@@ -1,25 +1,25 @@
 ---
-title: Menulis Tugas untuk Agent
-description: Struktur tugas yang bisa dikerjakan agent dengan benar, yaitu tujuan, konteks, batasan, dan kriteria selesai, beserta pemeriksa sederhana untuk menilai kelengkapannya.
+title: "Writing Tasks for Agents"
+description: "The structure of a task an agent can do correctly, which is a goal, context, limits, and a definition of done, with a simple checker to judge how complete it is."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Sebagian besar hasil agent yang mengecewakan berawal dari tugas yang kabur. "Perbaiki bug login" terdengar jelas bagi kamu yang sudah tahu konteksnya, tapi bagi agent itu cuma sepotong kalimat. Agent akan mengisi kekosongannya dengan tebakan.
+Most disappointing agent results start from a vague task. "Fix the login bug" sounds clear to you, who already know the context, but to the agent it is just a fragment of a sentence. The agent will fill the gaps with guesses.
 
-![Ilustrasi untuk bab Menulis Tugas untuk Agent](../../../assets/chapter-art/workflow-task-brief.svg)
+![Illustration for the chapter Writing Tasks for Agents](../../../assets/chapter-art/workflow-task-brief.svg)
 
-## Empat bagian tugas
+## Four parts of a task
 
-Tugas yang baik punya empat bagian. Tujuan menjelaskan hasil yang kamu mau, bukan langkah yang kamu bayangkan. Konteks memberi tahu di mana pekerjaan berlangsung: file mana yang relevan, perintah apa untuk menjalankan tes, dan keputusan lama yang perlu dihormati. Batasan menyebut apa yang jangan disentuh, misalnya "jangan ubah skema database" atau "jangan tambah dependency". Kriteria selesai menyebut bukti yang menandakan tugasnya beres, idealnya perintah yang bisa dijalankan dan hasil yang diharapkan.
+A good task has four parts. The goal explains the result you want, not the steps you imagine. The context says where the work happens: which files are relevant, which command runs the tests, and which old decisions to respect. The limits say what not to touch, for example "don't change the database schema" or "don't add a dependency". The definition of done names the evidence that shows the task is complete, ideally a command that can be run and the result expected.
 
-Bagian terakhir paling sering terlewat dan paling menentukan. Tanpa kriteria selesai, agent berhenti saat ia merasa cukup. Dengan kriteria seperti "`npm test` lulus dan tes baru untuk kasus keranjang kosong ada", agent punya target yang bisa diperiksa, dan kamu punya cara memverifikasi tanpa membaca semua kodenya.
+The last part is the one most often missed and the one that decides the most. Without a definition of done, the agent stops when it feels it is enough. With a criterion like "`npm test` passes and there is a new test for the empty cart case", the agent has a target that can be checked, and you have a way to verify without reading all the code.
 
-## Memeriksa tugas sebelum dikirim
+## Checking a task before sending it
 
-Kamu bisa memeriksa kelengkapan tugas dengan skrip kecil sebelum menyerahkannya. Contoh di bawah mengecek empat bagian tadi dan melaporkan yang hilang. Pemeriksa yang asli bisa jauh lebih canggih, tapi kebiasaannya yang penting: menulis tugas dengan bagian yang tetap.
+You can check a task for completeness with a small script before handing it over. The example below checks the four parts and reports what is missing. A real checker can be far more sophisticated, but the habit is what matters: writing tasks with fixed parts.
 
 ```js
 const required = ['goal', 'context', 'constraints', 'done'];
@@ -46,19 +46,19 @@ vague: missing: context, constraints, done
 clear: ready
 ```
 
-Tugas yang pertama kehilangan tiga bagian, jadi agent harus menebak lokasi kode, batasan, dan kapan harus berhenti. Tugas kedua juga menyebut gejala yang spesifik, huruf besar pada email, bukan cuma "bug login".
+The first task is missing three parts, so the agent has to guess the location of the code, the limits, and when to stop. The second task also names a specific symptom, the uppercase in the email, not just "login bug".
 
-## Pecah tugas yang besar
+## Break up big tasks
 
-Satu tugas sebaiknya muat dalam satu sesi dan menghasilkan satu perubahan yang bisa kamu tinjau. Kalau kamu menulis "migrasikan seluruh aplikasi ke TypeScript", pecahlah jadi langkah kecil yang masing-masing punya kriteria selesai sendiri. Agent bekerja jauh lebih andal pada tugas kecil yang jelas, dan hasilnya lebih mudah ditinjau. Kamu juga bisa menghentikan di tengah tanpa kehilangan semuanya.
+A task should fit in one session and produce one change you can review. If you write "migrate the whole app to TypeScript", break it into small steps, each with its own definition of done. Agents work far more reliably on small, clear tasks, and the results are easier to review. You can also stop in the middle without losing everything.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Sebelum menekan kirim, baca tugasmu dan tanyakan: kalau orang asing membacanya, apakah ia tahu kapan harus berhenti? Kalau belum, tambahkan perintah verifikasi seperti `npm test` atau `npm run lint` beserta hasil yang kamu harapkan.
+<Aside type="tip" title="If an AI agent does the work">
+Before pressing send, read your task and ask: if a stranger read this, would they know when to stop? If not, add a verification command like `npm test` or `npm run lint` along with the result you expect.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Tugas kabur membuat agent menebak, dan tebakan sering salah.
-- Tulis empat bagian: tujuan, konteks, batasan, kriteria selesai.
-- Kriteria selesai sebaiknya berupa perintah yang bisa dijalankan.
-- Pecah tugas besar jadi langkah kecil yang bisa ditinjau satu per satu.
+- A vague task makes the agent guess, and guesses are often wrong.
+- Write four parts: goal, context, limits, definition of done.
+- The definition of done should be a command that can be run.
+- Break big tasks into small steps that can be reviewed one at a time.

@@ -1,21 +1,21 @@
 ---
-title: Biaya dan Keandalan
-description: Menjaga agent tetap murah dan stabil lewat anggaran langkah dan token, deteksi loop yang berulang, dan retry dengan jeda yang bertambah.
+title: "Cost and Reliability"
+description: "Keep an agent cheap and stable through step and token budgets, detection of repeating loops, and retries with growing delays."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Agent yang berputar semalaman bisa menghabiskan anggaran bulanan. Dua masalah paling umum di produksi ialah biaya yang membengkak dan loop yang nggak pernah selesai. Keduanya bisa dicegah dengan beberapa pagar sederhana.
+An agent that spins all night can use up a monthly budget. The two most common problems in production are costs that balloon and loops that never finish. Both can be prevented with a few simple guardrails.
 
-![Ilustrasi untuk bab Biaya dan Keandalan](../../../assets/chapter-art/production-cost-reliability.svg)
+![Illustration for the chapter Cost and Reliability](../../../assets/chapter-art/production-cost-reliability.svg)
 
-## Anggaran dan deteksi loop
+## Budgets and loop detection
 
-Pagar pertama ialah anggaran keras: jumlah langkah maksimum, total token maksimum, dan batas waktu. Begitu salah satunya terlewati, agent berhenti dan melaporkan alasannya. Anggaran yang terlalu longgar nggak berguna, jadi tetapkan dari data eval, misalnya dua kali rata-rata langkah tugas normal.
+The first guardrail is a hard budget: a maximum number of steps, a maximum number of total tokens, and a time limit. As soon as one is passed, the agent stops and reports the reason. A budget that is too loose is useless, so set it from eval data, for example twice the average number of steps for a normal task.
 
-Pagar kedua ialah deteksi pengulangan. Agent yang terjebak sering mengulang aksi yang sama dengan input yang sama, berharap hasilnya berubah. Deteksi sederhananya: ingat beberapa aksi terakhir, dan kalau aksi yang sama muncul tiga kali berturut-turut, hentikan atau minta manusia turun tangan. Pada contoh di bawah, agent mencoba membaca file yang nggak ada lagi dan lagi.
+The second guardrail is repetition detection. A stuck agent often repeats the same action with the same input, hoping the result will change. A simple detection: remember the last few actions, and if the same action shows up three times in a row, stop or ask a human to step in. In the example below, the agent tries to read a file that no longer exists, again and again.
 
 ```js
 function guard({ maxSteps, maxRepeats }) {
@@ -45,11 +45,11 @@ step 2: ok
 step 3: stop: repeating the same action
 ```
 
-Pada langkah ketiga loop terdeteksi. Pesan berhenti yang spesifik membantumu menyelidiki: apakah path-nya salah, atau tool-nya mengembalikan error yang samar?
+At the third step the loop is detected. A specific stop message helps your investigation: is the path wrong, or is the tool returning a vague error?
 
-## Retry dengan backoff
+## Retry with backoff
 
-Panggilan ke model dan tool bisa gagal sementara karena rate limit atau jaringan. Coba lagi, tapi dengan jeda yang makin panjang supaya nggak membanjiri layanan yang sedang kewalahan. Cara umumnya backoff eksponensial: tunggu 1 detik, lalu 2, lalu 4. Tetapkan juga jumlah percobaan maksimum, dan jangan coba ulang error yang pasti gagal lagi, seperti input yang salah.
+Calls to the model and to tools can fail temporarily because of rate limits or the network. Try again, but with longer and longer pauses so you don't flood a service that is already struggling. The usual way is exponential backoff: wait 1 second, then 2, then 4. Also set a maximum number of attempts, and don't retry errors that are certain to fail again, like wrong input.
 
 ```js
 const delays = (attempts, base) => Array.from({ length: attempts }, (_, i) => base * 2 ** i);
@@ -80,15 +80,15 @@ attempt 2 failed (rate limited), waiting 2s
 ok on attempt 3
 ```
 
-Dua kegagalan pertama menghasilkan jeda 1 lalu 2 detik, dan percobaan ketiga berhasil. Dalam kode sungguhan, jeda itu benar-benar ditunggu dan sering ditambah sedikit acak supaya banyak klien nggak mencoba ulang bersamaan.
+The first two failures produce pauses of 1 and then 2 seconds, and the third attempt succeeds. In real code the pause is actually waited, and often a little randomness is added so many clients don't retry at the same moment.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Pasang batas biaya di dasbor penyedia model dan batas langkah di konfigurasi agent sebelum membiarkannya jalan tanpa pengawasan. Cek penggunaan token harian selama minggu pertama, dan telusuri sesi yang tiba-tiba jauh lebih mahal dari biasanya.
+<Aside type="tip" title="If an AI agent does the work">
+Set a cost limit in the model provider's dashboard and a step limit in the agent's configuration before letting it run unattended. Check daily token use during the first week, and trace any session that suddenly costs far more than usual.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Pasang anggaran keras untuk langkah, token, dan waktu.
-- Deteksi aksi yang sama berulang dan hentikan loop yang terjebak.
-- Retry error sementara dengan jeda yang bertambah dan jumlah percobaan terbatas.
-- Jangan mengulang error yang pasti gagal lagi.
+- Set hard budgets for steps, tokens, and time.
+- Detect the same action repeating and stop a stuck loop.
+- Retry temporary errors with growing delays and a limited number of attempts.
+- Don't retry errors that are certain to fail again.

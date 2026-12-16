@@ -1,19 +1,19 @@
 ---
-title: Memori dan Kompaksi
-description: Cara meringkas riwayat percakapan yang panjang tanpa kehilangan fakta penting, dengan fakta yang disematkan dan ringkasan bagian lama.
+title: "Memory and Compaction"
+description: "How to summarize a long conversation history without losing important facts, using pinned facts and a summary of the older part."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Sesi agent yang panjang akhirnya menabrak batas context. Pilihannya ada dua: berhenti, atau memadatkan riwayat lama jadi ringkasan. Cara kedua disebut kompaksi.
+A long agent session eventually hits the context limit. There are two choices: stop, or compress the old history into a summary. The second is called compaction.
 
-![Ilustrasi untuk bab Memori dan Kompaksi](../../../assets/chapter-art/context-memory-compaction.svg)
+![Illustration for the chapter Memory and Compaction](../../../assets/chapter-art/context-memory-compaction.svg)
 
-## Ringkas yang lama, simpan yang baru
+## Summarize the old, keep the new
 
-Kompaksi bekerja dengan membagi riwayat jadi dua bagian. Beberapa pesan terakhir dipertahankan utuh karena itulah pekerjaan yang sedang berjalan. Pesan yang lebih lama diganti satu pesan ringkasan. Pada sistem sungguhan ringkasan dibuat oleh model. Contoh di bawah memakai fungsi sederhana yang cuma menghitung tool apa saja yang sudah dipakai, supaya hasilnya bisa dicocokkan.
+Compaction works by splitting the history in two. The last few messages are kept whole, because that is the work in progress. Older messages are replaced by a single summary message. In a real system the summary is written by a model. The example below uses a simple function that only counts which tools were used, so the result can be matched.
 
 ```js
 function summarize(oldMessages) {
@@ -45,9 +45,9 @@ tool: ok
 assistant: edit file b.js
 ```
 
-## Fakta yang harus bertahan
+## Facts that must survive
 
-Lihat masalahnya: kalimat tugas awal, "rename getUser", ikut terpadatkan jadi hitungan angka. Kalau ringkasannya buruk, agent kehilangan tujuannya sendiri. Solusinya ialah menyematkan (pin) fakta yang harus bertahan, seperti tugas, aturan, dan keputusan penting, lalu mengeluarkannya dari proses ringkas.
+See the problem: the original task sentence, "rename getUser", got squeezed into a count. If the summary is bad, the agent loses its own goal. The fix is to pin the facts that must survive, like the task, the rules, and important decisions, and leave them out of the summarizing step.
 
 ```js
 const summarize = (old) => ({ role: 'system', content: `Summary of ${old.length} earlier messages.` });
@@ -78,21 +78,21 @@ assistant: edit file a.js
 tool: ok
 ```
 
-Tugas tetap utuh, dua pesan lama jadi satu baris, dan dua pesan terbaru nggak tersentuh. Terapkan pola yang sama untuk keputusan yang sudah disepakati, misalnya "jangan ubah file di folder `vendor`".
+The task stays intact, two old messages become one line, and the two newest messages are untouched. Use the same pattern for decisions that were agreed, for example "don't change files in the `vendor` folder".
 
-## Kapan memadatkan
+## When to compact
 
-Memadatkan terlalu cepat membuang detail yang masih berguna, tapi terlalu lambat membuat tiap panggilan mahal dan lambat. Aturan praktisnya: padatkan saat context mendekati 70 sampai 80 persen dari batas, dan jangan menunggu sampai penuh, karena ringkasan sendiri butuh ruang untuk dibuat. Banyak produk agent melakukannya otomatis, tapi kamu tetap perlu tahu bahwa ada momen saat riwayat diringkas.
+Compacting too early throws away details that are still useful, but compacting too late makes every call expensive and slow. A practical rule: compact when the context reaches 70 to 80 percent of the limit, and don't wait until it is full, because the summary itself needs room to be written. Many agent products do this automatically, but you still need to know there are moments when the history gets summarized.
 
-Ada alternatif yang sering lebih murah, yaitu catatan di luar context. Agent menulis keputusan penting ke sebuah file, misalnya `NOTES.md`, lalu membacanya lagi di sesi berikutnya. File itu bertahan walau sesinya berganti, dan kamu bisa ikut membaca serta mengoreksinya.
+There is an alternative that is often cheaper: notes outside the context. The agent writes important decisions to a file, for example `NOTES.md`, and reads it again in the next session. The file survives when the session changes, and you can read and correct it too.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Setelah sesi panjang dipadatkan, tanyakan ke agent: "Apa tugasmu dan apa batasannya?" Kalau jawabannya melenceng dari yang kamu minta di awal, ringkasannya kehilangan fakta penting. Ulangi instruksi atau mulai sesi baru dengan tugas yang ditulis ulang.
+<Aside type="tip" title="If an AI agent does the work">
+After a long session is compacted, ask the agent: "What is your task and what are its limits?" If the answer drifts from what you asked at the start, the summary lost an important fact. Repeat the instructions or start a new session with the task rewritten.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Kompaksi mengganti riwayat lama dengan ringkasan dan menjaga pesan terbaru utuh.
-- Ringkasan buruk membuat agent lupa tujuannya.
-- Sematkan tugas, aturan, dan keputusan supaya nggak ikut diringkas.
-- Uji hasil kompaksi dengan menanyakan balik tugas dan batasan ke agent.
+- Compaction replaces old history with a summary and keeps recent messages whole.
+- A bad summary makes the agent forget its goal.
+- Pin the task, rules, and decisions so they aren't summarized away.
+- Test the result of compaction by asking the agent to repeat its task and limits.

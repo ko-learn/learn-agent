@@ -1,25 +1,25 @@
 ---
-title: Mengevaluasi Agent
-description: Mengukur agent lewat kumpulan tugas dengan hasil yang bisa dicek, menghitung tingkat keberhasilan dan jumlah langkah, lalu membandingkan dua versi.
+title: "Evaluating Agents"
+description: "Measure an agent with a set of tasks that have checkable results, compute the success rate and the number of steps, then compare two versions."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Setelah mengubah prompt atau menambah tool, bagaimana kamu tahu agent jadi lebih baik? Mencoba dua tiga contoh lalu bilang "kayaknya lebih bagus" menipu diri sendiri. Eval mengganti perasaan dengan angka.
+After changing a prompt or adding a tool, how do you know the agent got better? Trying two or three examples and saying "looks better" is fooling yourself. Evals replace a feeling with a number.
 
-![Ilustrasi untuk bab Mengevaluasi Agent](../../../assets/chapter-art/production-agent-evals.svg)
+![Illustration for the chapter Evaluating Agents](../../../assets/chapter-art/production-agent-evals.svg)
 
-## Eval untuk agent berbeda dari eval chatbot
+## Agent evals differ from chatbot evals
 
-Untuk chatbot, eval menilai jawaban akhir. Untuk agent, hasil akhir saja nggak cukup, karena dua agent bisa sama-sama berhasil dengan biaya yang jauh berbeda, satu lewat tiga langkah dan satu lewat tiga puluh. Karena itu ukur setidaknya tiga hal: apakah tugas berhasil, berapa langkah yang dipakai, dan apakah ada aksi terlarang yang dicoba.
+For a chatbot, an eval grades the final answer. For an agent, the end result alone isn't enough, because two agents can both succeed at very different costs, one in three steps and one in thirty. So measure at least three things: whether the task succeeded, how many steps it used, and whether it tried any forbidden action.
 
-Bahan dasarnya ialah kumpulan tugas kecil dengan jawaban yang bisa dicek otomatis. Mulai dari belasan tugas nyata yang pernah salah, bukan ratusan tugas buatan. Setiap tugas punya fungsi pemeriksa yang menjawab ya atau nggak, sehingga hasilnya objektif dan bisa diulang.
+The base material is a small set of tasks with answers that can be checked automatically. Start with a dozen real tasks that went wrong before, not hundreds of made-up ones. Each task has a checker function that answers yes or no, so the result is objective and repeatable.
 
-## Menjalankan dan membandingkan
+## Running and comparing
 
-Contoh berikut membandingkan dua versi agent pada tiga tugas. Agent ditiru dengan fungsi yang mengembalikan hasil dan jumlah langkah. Versi B meniru perubahan prompt yang lebih hemat langkah tapi gagal di satu tugas. Skrip menghitung tingkat keberhasilan dan rata-rata langkah supaya perbandingannya terlihat sekaligus.
+The example below compares two versions of an agent on three tasks. The agent is imitated with a function that returns a result and a step count. Version B imitates a prompt change that saves steps but fails one task. The script computes the success rate and the average number of steps so the comparison is visible at once.
 
 ```js
 const tasks = [
@@ -50,19 +50,19 @@ B: pass 2/3, avg steps 4.0
   failed: fix-bug
 ```
 
-Versi B lebih hemat langkah, tapi satu tugas gagal. Tanpa eval, kamu mungkin hanya melihat dua tugas pertama dan menyimpulkan B lebih baik. Dengan eval, keputusannya jadi nyata: apakah kamu bersedia menukar satu kegagalan dengan separuh langkah?
+Version B uses fewer steps, but one task fails. Without an eval, you might only look at the first two tasks and conclude B is better. With an eval, the decision becomes real: are you willing to trade one failure for half the steps?
 
-## Jebakan yang sering muncul
+## Traps that show up often
 
-Agent bersifat acak, jadi satu kali jalan nggak cukup. Jalankan tiap tugas beberapa kali dan lihat tingkat keberhasilannya, bukan hasil tunggal. Jaga juga set tugas supaya nggak bocor ke prompt, karena agent yang diperbaiki terus terhadap soal yang sama akhirnya hanya hafal soal. Sisakan sebagian tugas yang nggak pernah kamu pakai untuk menyetel.
+Agents are random, so one run isn't enough. Run each task several times and look at the success rate, not a single result. Also keep the task set from leaking into the prompt, because an agent that is tuned again and again on the same questions ends up memorizing them. Keep some tasks you never use for tuning.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Tiap kali agent gagal di pekerjaan nyata, simpan tugas itu sebagai kasus eval baru. Dalam beberapa minggu kamu punya set uji yang mewakili masalah yang benar-benar kamu hadapi.
+<Aside type="tip" title="If an AI agent does the work">
+Every time the agent fails on real work, save that task as a new eval case. In a few weeks you have a test set that represents the problems you actually face.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Eval mengganti perasaan dengan angka saat mengubah prompt atau tool.
-- Ukur keberhasilan, jumlah langkah, dan aksi terlarang.
-- Mulai dari belasan tugas nyata dengan pemeriksa otomatis.
-- Jalankan beberapa kali dan jaga set uji tetap terpisah dari prompt.
+- Evals replace a feeling with numbers when you change a prompt or a tool.
+- Measure success, the number of steps, and forbidden actions.
+- Start with a dozen real tasks and automatic checkers.
+- Run several times and keep the test set separate from the prompt.

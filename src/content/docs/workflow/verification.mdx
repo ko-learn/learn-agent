@@ -1,21 +1,21 @@
 ---
-title: Memverifikasi Hasil Agent
-description: Kenapa klaim selesai dari agent perlu dicek, dan cara membuat gerbang verifikasi yang menjalankan tes dan pemeriksaan sendiri sebelum menerima hasilnya.
+title: "Verifying an Agent's Work"
+description: "Why an agent's claim of being done needs checking, and how to build a verification gate that runs tests and checks itself before accepting the result."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Agent bisa menulis "sudah selesai, semua tes lulus" tanpa pernah menjalankan tes. Ia juga bisa menulis kode yang tampak benar tapi gagal di kasus tepi. Klaim bukan bukti. Bukti datang dari pemeriksaan yang kamu jalankan sendiri.
+An agent can write "done, all tests pass" without ever running the tests. It can also write code that looks right but fails on edge cases. A claim isn't proof. Proof comes from checks you run yourself.
 
-![Ilustrasi untuk bab Memverifikasi Hasil Agent](../../../assets/chapter-art/workflow-verification.svg)
+![Illustration for the chapter Verifying an Agent's Work](../../../assets/chapter-art/workflow-verification.svg)
 
-## Gerbang verifikasi
+## The verification gate
 
-Gerbang verifikasi ialah kumpulan pemeriksaan otomatis yang harus lulus sebelum hasil diterima. Isinya biasanya tes, linter, dan pemeriksaan tipe. Yang penting, gerbang dijalankan oleh kode atau oleh kamu, bukan dilaporkan oleh agent. Agent boleh menjalankannya juga untuk memperbaiki diri, tapi keputusan akhir bergantung pada hasil yang kamu lihat.
+A verification gate is a set of automatic checks that must pass before a result is accepted. It usually holds tests, a linter, and a type check. What matters is that the gate is run by code or by you, not reported by the agent. The agent may run it too, to correct itself, but the final decision depends on the result you see.
 
-Contoh berikut mensimulasikan hasil kerja agent: fungsi `applyDiscount` yang dilaporkan "selesai". Tiga pemeriksaan dijalankan terhadapnya. Fungsi itu benar untuk kasus biasa tapi gagal untuk diskon 100 persen, kasus tepi yang sering terlewat.
+The example below simulates an agent's work: an `applyDiscount` function reported as "done". Three checks are run against it. The function is correct for ordinary cases but fails for a 100 percent discount, an edge case that is often missed.
 
 ```js
 // Code the agent claims is finished
@@ -46,21 +46,21 @@ FAIL 100% off 80
 rejected: 1 check(s) failed
 ```
 
-Dua tes pertama lulus, jadi laporan "kebanyakan tes lulus" terdengar meyakinkan. Hanya tes ketiga yang membuka masalah. Itu alasan kamu perlu kasus tepi di gerbang: nol, kosong, batas atas, dan nilai yang nggak terduga.
+The first two tests pass, so a report saying "most tests pass" sounds convincing. Only the third test exposes the problem. That is why you need edge cases in the gate: zero, empty, the upper limit, and unexpected values.
 
-## Tes yang ditulis agent perlu dicurigai
+## Tests the agent wrote deserve suspicion
 
-Kalau agent menulis kode dan tesnya sekaligus, tes itu bisa ikut salah dengan cara yang sama. Contohnya tes yang memeriksa bahwa fungsi mengembalikan apa pun yang dikembalikannya. Cara paling kuat ialah menulis atau meninjau tes lebih dulu, lalu meminta agent membuat kode yang membuatnya lulus. Bab tentang TDD di Learn Testing membahas alurnya.
+If an agent writes the code and the tests together, the tests can be wrong in the same way. An example is a test that checks that a function returns whatever it returns. The strongest approach is to write or review the tests first, then ask the agent to make code that passes them. The chapter on TDD in Learn Testing covers the flow.
 
-Periksa juga cakupan perubahan. Jalankan `git diff --stat` untuk melihat file apa saja yang berubah. Kalau tugasnya memperbaiki satu fungsi tapi diff-nya menyentuh sepuluh file, pasti ada yang perlu dijelaskan. Perhatikan pula tes yang dihapus atau dilonggarkan supaya lulus, karena itu cara tercepat untuk membuat gerbang tampak hijau.
+Check the scope of the change too. Run `git diff --stat` to see which files changed. If the task was to fix one function but the diff touches ten files, something needs explaining. Watch for tests that were deleted or loosened to make them pass, because that is the fastest way to make a gate look green.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Setelah agent bilang selesai, jalankan sendiri `npm test` dan `git diff --stat`. Cari tiga hal: tes yang dihapus atau di-skip, file yang nggak ada hubungannya dengan tugas, dan nilai yang ditulis keras agar tes lulus.
+<Aside type="tip" title="If an AI agent does the work">
+After the agent says it is done, run `npm test` and `git diff --stat` yourself. Look for three things: tests that were deleted or skipped, files unrelated to the task, and values hardcoded so a test passes.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Klaim selesai dari agent belum jadi bukti.
-- Gerbang verifikasi menjalankan tes, linter, dan kasus tepi sebelum hasil diterima.
-- Tes buatan agent bisa ikut salah, jadi tinjau atau tulis tes lebih dulu.
-- Periksa diff untuk file asing dan tes yang dihapus atau dilonggarkan.
+- An agent's claim of being done is not proof yet.
+- A verification gate runs tests, a linter, and edge cases before the result is accepted.
+- Tests written by the agent can be wrong too, so review them or write the tests first.
+- Check the diff for unrelated files and for tests that were deleted or loosened.

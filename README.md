@@ -1,6 +1,6 @@
 # Learn Agent
 
-An Indonesian-language website: Rekayasa AI agent. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
+An English-language website: Rekayasa AI agent. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
 
 Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The site is published at https://ko-learn.github.io/learn-agent/.
 
@@ -23,12 +23,12 @@ The lessons are located in `src/content/docs/`, with one folder per section:
 
 | Folder | Topics |
 |---|---|
-| `getting-started/` | Workflow atau Agent, Anatomi Sebuah Agent |
-| `context/` | Context Engineering, Memori dan Kompaksi, Mengambil Konteks dengan Retrieval |
-| `tools/` | Merancang Tool, Hasil Tool dan Error, Keluaran Terstruktur dan Validasi |
-| `safety/` | Izin dan Sandbox, Prompt Injection di Agent, Persetujuan Manusia untuk Tindakan Berisiko |
-| `workflow/` | Menulis Tugas untuk Agent, Memverifikasi Hasil Agent, Rencana dan Loop Kerja Agent |
-| `production/` | Mengevaluasi Agent, Biaya dan Keandalan |
+| `getting-started/` | Workflow or Agent, The Anatomy of an Agent |
+| `context/` | Context Engineering, Memory and Compaction, Fetching Context with Retrieval |
+| `tools/` | Designing Tools, Tool Results and Errors, Structured Output and Validation |
+| `safety/` | Permissions and Sandboxes, Prompt Injection in Agents, Human Approval for Risky Actions |
+| `workflow/` | Writing Tasks for Agents, Verifying an Agent's Work, Plans and the Agent Work Loop |
+| `production/` | Evaluating Agents, Cost and Reliability |
 
 The order of chapters in the sidebar is controlled by `sidebar.order` in each file's frontmatter.
 
