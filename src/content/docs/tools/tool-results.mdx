@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Hasil tool masuk ke context window sama seperti pesan lain. Satu perintah yang mencetak sepuluh ribu baris log bisa mengusir semua hal penting dari context dalam satu putaran. Mengatur hasil tool sama pentingnya dengan merancang tool-nya.
 
+![Ilustrasi untuk bab Hasil Tool dan Error](../../../assets/chapter-art/tools-tool-results.svg)
+
 ## Pangkas dengan jujur
 
 Strategi umum ialah menyisakan bagian awal dan akhir, lalu menulis jelas bahwa ada bagian yang dibuang. Awal biasanya memuat konteks, dan akhir memuat hasil atau error terakhir. Kata "jelas" penting: kalau pemotongan nggak diberi tanda, model mengira ia melihat seluruh output dan bisa mengambil kesimpulan keliru dari data yang nggak lengkap.

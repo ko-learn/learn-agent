@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Semua agent, dari yang sederhana sampai coding agent besar, tersusun dari komponen yang sama. Kalau kamu hafal komponennya, produk agent baru apa pun jadi mudah dibaca.
 
+![Ilustrasi untuk bab Anatomi Sebuah Agent](../../../assets/chapter-art/getting-started-anatomy.svg)
+
 ## Lima komponen
 
 Model memutuskan aksi berikutnya. Tool ialah fungsi yang boleh dipanggil model, misalnya membaca file atau menjalankan perintah. Loop mengulang siklus "model memilih, kode menjalankan" sampai selesai. Context berisi seluruh riwayat pesan yang dikirim ke model di setiap putaran. Batas ialah aturan yang menghentikan agent: jumlah langkah maksimum, daftar tool yang diizinkan, dan izin dari manusia.

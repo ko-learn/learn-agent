@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Setelah mengubah prompt atau menambah tool, bagaimana kamu tahu agent jadi lebih baik? Mencoba dua tiga contoh lalu bilang "kayaknya lebih bagus" menipu diri sendiri. Eval mengganti perasaan dengan angka.
 
+![Ilustrasi untuk bab Mengevaluasi Agent](../../../assets/chapter-art/production-agent-evals.svg)
+
 ## Eval untuk agent berbeda dari eval chatbot
 
 Untuk chatbot, eval menilai jawaban akhir. Untuk agent, hasil akhir saja nggak cukup, karena dua agent bisa sama-sama berhasil dengan biaya yang jauh berbeda, satu lewat tiga langkah dan satu lewat tiga puluh. Karena itu ukur setidaknya tiga hal: apakah tugas berhasil, berapa langkah yang dipakai, dan apakah ada aksi terlarang yang dicoba.

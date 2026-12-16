@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Agent yang berputar semalaman bisa menghabiskan anggaran bulanan. Dua masalah paling umum di produksi ialah biaya yang membengkak dan loop yang nggak pernah selesai. Keduanya bisa dicegah dengan beberapa pagar sederhana.
 
+![Ilustrasi untuk bab Biaya dan Keandalan](../../../assets/chapter-art/production-cost-reliability.svg)
+
 ## Anggaran dan deteksi loop
 
 Pagar pertama ialah anggaran keras: jumlah langkah maksimum, total token maksimum, dan batas waktu. Begitu salah satunya terlewati, agent berhenti dan melaporkan alasannya. Anggaran yang terlalu longgar nggak berguna, jadi tetapkan dari data eval, misalnya dua kali rata-rata langkah tugas normal.

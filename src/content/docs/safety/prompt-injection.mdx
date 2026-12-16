@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Agent membaca banyak teks yang bukan kamu tulis: halaman web, isi email, komentar di issue, README dari paket orang lain. Model nggak bisa membedakan teks itu sebagai data dari instruksi yang sah. Kalau teks itu berisi kalimat perintah, model bisa menurutinya. Itulah prompt injection.
 
+![Ilustrasi untuk bab Prompt Injection di Agent](../../../assets/chapter-art/safety-prompt-injection.svg)
+
 ## Kenapa agent lebih rentan daripada chatbot
 
 Di chatbot, injection paling parah menghasilkan jawaban yang aneh. Di agent, model punya tool, jadi injection bisa berubah jadi aksi: membaca file rahasia, mengirim isinya ke alamat luar, atau menghapus sesuatu. Risikonya memuncak saat tiga hal bertemu: agent bisa membaca data pribadi, agent membaca konten dari sumber yang nggak tepercaya, dan agent bisa mengirim sesuatu keluar. Kalau ketiganya ada sekaligus, satu halaman web jahat cukup untuk membocorkan data.

@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Agent bisa menulis "sudah selesai, semua tes lulus" tanpa pernah menjalankan tes. Ia juga bisa menulis kode yang tampak benar tapi gagal di kasus tepi. Klaim bukan bukti. Bukti datang dari pemeriksaan yang kamu jalankan sendiri.
 
+![Ilustrasi untuk bab Memverifikasi Hasil Agent](../../../assets/chapter-art/workflow-verification.svg)
+
 ## Gerbang verifikasi
 
 Gerbang verifikasi ialah kumpulan pemeriksaan otomatis yang harus lulus sebelum hasil diterima. Isinya biasanya tes, linter, dan pemeriksaan tipe. Yang penting, gerbang dijalankan oleh kode atau oleh kamu, bukan dilaporkan oleh agent. Agent boleh menjalankannya juga untuk memperbaiki diri, tapi keputusan akhir bergantung pada hasil yang kamu lihat.

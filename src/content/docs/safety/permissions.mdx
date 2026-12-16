@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Menekan tombol Allow berulang kali bukan keamanan, itu kebiasaan. Keamanan yang nyata dimulai dari aturan yang ditulis di depan: apa yang boleh langsung jalan, apa yang harus ditanyakan, dan apa yang selalu ditolak.
 
+![Ilustrasi untuk bab Izin dan Sandbox](../../../assets/chapter-art/safety-permissions.svg)
+
 ## Tiga tingkat keputusan
 
 Setiap aksi agent sebaiknya masuk ke salah satu dari tiga tingkat. Aksi yang hanya membaca dan nggak mengubah apa pun, seperti `ls` atau `git status`, boleh langsung jalan. Aksi yang mengubah sesuatu tapi bisa dibatalkan, seperti mengedit file di repo yang sudah di-commit, sebaiknya ditanyakan atau dibatasi pada folder kerja. Aksi yang merusak atau keluar dari batas, seperti menghapus massal atau mengirim data ke internet, ditolak atau butuh persetujuan eksplisit.

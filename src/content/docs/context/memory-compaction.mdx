@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Sesi agent yang panjang akhirnya menabrak batas context. Pilihannya ada dua: berhenti, atau memadatkan riwayat lama jadi ringkasan. Cara kedua disebut kompaksi.
 
+![Ilustrasi untuk bab Memori dan Kompaksi](../../../assets/chapter-art/context-memory-compaction.svg)
+
 ## Ringkas yang lama, simpan yang baru
 
 Kompaksi bekerja dengan membagi riwayat jadi dua bagian. Beberapa pesan terakhir dipertahankan utuh karena itulah pekerjaan yang sedang berjalan. Pesan yang lebih lama diganti satu pesan ringkasan. Pada sistem sungguhan ringkasan dibuat oleh model. Contoh di bawah memakai fungsi sederhana yang cuma menghitung tool apa saja yang sudah dipakai, supaya hasilnya bisa dicocokkan.
