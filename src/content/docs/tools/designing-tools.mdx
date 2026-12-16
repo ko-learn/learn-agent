@@ -1,0 +1,72 @@
+---
+title: Merancang Tool
+description: Cara menulis nama, deskripsi, dan validasi input tool supaya model memakainya dengan benar, dan pesan error yang membantu model memperbaiki diri.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Model nggak pernah melihat kode tool-mu. Ia hanya membaca nama, deskripsi, dan skema inputnya. Karena itu desain tool sebagian besar ialah desain tulisan: seberapa jelas kamu menjelaskan apa yang bisa dilakukan tool itu.
+
+## Nama dan deskripsi yang jelas
+
+Nama tool sebaiknya berupa kata kerja plus objek, seperti `read_file` atau `search_orders`. Hindari nama samar seperti `process` atau `handle`. Deskripsi menjawab tiga hal: apa yang dilakukan tool, kapan dipakai, dan kapan jangan dipakai. Contoh input pada deskripsi properti sangat membantu, karena model meniru format yang ia lihat.
+
+Satu tool yang melakukan satu hal selalu lebih mudah dipakai daripada satu tool serbaguna dengan banyak mode. Kalau kamu tergoda membuat `file_op` dengan parameter `action`, pecah jadi `read_file`, `write_file`, dan `delete_file`. Selain lebih jelas bagi model, kamu juga bisa memberi izin berbeda untuk tiap tool, misalnya membaca bebas tapi menghapus harus disetujui.
+
+## Validasi di sisi kode
+
+Jangan percaya input dari model begitu saja. Model bisa salah tipe, melewatkan field, atau mengarang parameter. Validasi di kodemu, lalu kembalikan pesan error yang menyebut apa yang salah dan bagaimana memperbaikinya. Pesan seperti "invalid input" membuat model menebak, tapi pesan yang spesifik biasanya langsung memperbaiki panggilan berikutnya.
+
+```js
+const readFileTool = {
+  name: 'read_file',
+  description: 'Reads a text file inside the project. Use it before editing. Example path: src/app.js',
+  schema: { path: 'string', maxLines: 'number?' },
+};
+
+function validate(tool, input) {
+  const errors = [];
+  for (const [field, type] of Object.entries(tool.schema)) {
+    const optional = type.endsWith('?');
+    const expected = type.replace('?', '');
+    if (input[field] === undefined) {
+      if (!optional) errors.push(`missing required field "${field}" (${expected})`);
+    } else if (typeof input[field] !== expected) {
+      errors.push(`field "${field}" must be ${expected}, got ${typeof input[field]}`);
+    }
+  }
+  for (const field of Object.keys(input)) {
+    if (!(field in tool.schema)) errors.push(`unknown field "${field}"`);
+  }
+  return errors;
+}
+
+console.log(validate(readFileTool, { path: 'src/app.js' }));
+console.log(validate(readFileTool, { path: 42, lines: 10 }));
+console.log(validate(readFileTool, {}));
+```
+
+```text
+[]
+[ 'field "path" must be string, got number', 'unknown field "lines"' ]
+[ 'missing required field "path" (string)' ]
+```
+
+Daftar error dikembalikan sekaligus, bukan satu per satu, supaya model bisa memperbaiki semuanya dalam satu putaran berikutnya. Bagian `unknown field` mencegah model mengarang parameter yang diam-diam diabaikan.
+
+## Satu tool, satu tanggung jawab
+
+Ada satu aturan lagi yang menghemat banyak masalah: buat tool yang aman diulang. Kalau model memanggil `create_user` dua kali karena ragu, apakah hasilnya dua user? Tool yang idempoten, yang hasilnya sama walau dipanggil berkali-kali, jauh lebih aman untuk dipakai agent.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Saat agent memasang tool baru, entah lewat MCP atau konfigurasi, baca deskripsi dan skemanya sendiri. Cari tool yang bisa menulis, menghapus, atau mengirim sesuatu ke luar, dan putuskan apakah tool itu perlu disetujui manual sebelum dipakai.
+</Aside>
+
+## Ringkasan
+
+- Model hanya melihat nama, deskripsi, dan skema, jadi tulis dengan jelas.
+- Satu tool untuk satu hal, dengan nama kata kerja plus objek.
+- Validasi input di kode dan kembalikan error yang spesifik beserta cara memperbaikinya.
+- Utamakan tool yang idempoten supaya aman dipanggil ulang.

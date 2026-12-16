@@ -1,0 +1,84 @@
+---
+title: Workflow atau Agent
+description: Beda program yang langkahnya ditentukan kode dan agent yang langkahnya dipilih model, serta cara memutuskan mana yang kamu butuhkan.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Dua program bisa sama-sama memanggil model bahasa, tapi hanya satu yang pantas disebut agent. Bedanya ada di siapa yang menentukan langkah berikutnya: kodemu atau modelnya.
+
+## Workflow: kode yang mengatur langkah
+
+Di workflow, urutan langkah sudah kamu tulis di depan. Model (atau fungsi biasa) cuma mengisi tiap langkah. Program selalu berjalan lewat jalur yang sama, jadi hasilnya mudah ditebak dan mudah dites. Contoh di bawah memakai tiga fungsi biasa sebagai pengganti pemanggilan model.
+
+```js
+// A workflow: the code decides the order of the steps
+const steps = [
+  (text) => text.trim(),
+  (text) => text.toUpperCase(),
+  (text) => `${text}!`,
+];
+
+const result = steps.reduce((value, step) => step(value), '  hello agent ');
+console.log(result);
+```
+
+```text
+HELLO AGENT!
+```
+
+## Agent: model yang memilih langkah
+
+Di agent, model melihat tugas dan hasil langkah sebelumnya, lalu memilih sendiri aksi berikutnya, termasuk kapan berhenti. Kodemu menjalankan aksi itu dan mengembalikan hasilnya ke model. Model di bawah ditiru dengan skenario tetap supaya outputnya selalu sama, tapi bentuk loop-nya sama dengan agent sungguhan.
+
+```js
+// An agent: the model picks each next action
+const script = [
+  { tool: 'read_file', input: 'notes.txt' },
+  { tool: 'count_words', input: 'buy milk and eggs' },
+  { tool: 'finish', input: 'The notes have 4 words.' },
+];
+let turn = 0;
+const model = () => script[turn++];
+
+const tools = {
+  read_file: (name) => `(contents of ${name})`,
+  count_words: (text) => String(text.split(' ').length),
+};
+
+while (true) {
+  const action = model();
+  if (action.tool === 'finish') {
+    console.log('answer:', action.input);
+    break;
+  }
+  console.log(action.tool, '->', tools[action.tool](action.input));
+}
+```
+
+```text
+read_file -> (contents of notes.txt)
+count_words -> 4
+answer: The notes have 4 words.
+```
+
+Jumlah langkah agent nggak diketahui di awal. Itu sumber kekuatannya, sekaligus sumber risikonya: kamu nggak bisa memastikan urutan yang akan terjadi, hanya bisa membatasi apa yang boleh terjadi.
+
+## Kapan memilih yang mana
+
+Mulai dari yang paling sederhana. Kalau langkahnya bisa kamu tuliskan semua di depan, pakai workflow. Kalau kamu bisa menebak jawabannya dengan satu panggilan model, nggak perlu loop sama sekali. Agent baru masuk akal saat tugasnya terbuka: jumlah langkahnya bergantung pada apa yang ditemukan di tengah jalan, misalnya memperbaiki bug di repo yang belum pernah kamu lihat.
+
+Tiga pertanyaan membantu memutuskan. Apakah langkahnya bisa ditulis di depan? Kalau bisa, workflow. Apakah salah langkah bisa dipulihkan, misalnya lewat tes atau git? Kalau nggak bisa, beri batas ketat atau jangan pakai agent. Apakah nilai hasilnya sepadan dengan biaya dan waktunya? Agent bisa memakai puluhan panggilan model untuk satu tugas.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Tanyakan ke diri sendiri sebelum memberi tugas: apa yang paling buruk bisa terjadi kalau agent salah langkah? Kalau jawabannya "file hilang", pastikan perubahan ada di git dulu dengan `git status`.
+</Aside>
+
+## Ringkasan
+
+- Workflow punya langkah tetap dari kode, agent memilih langkah lewat model.
+- Agent berarti loop: model memilih aksi, kode menjalankannya, hasilnya kembali ke model.
+- Urutan langkah agent nggak bisa ditebak, jadi yang bisa kamu atur cuma batas aksinya.
+- Pilih yang paling sederhana: satu panggilan, lalu workflow, baru agent.

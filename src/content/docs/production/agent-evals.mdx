@@ -1,0 +1,66 @@
+---
+title: Mengevaluasi Agent
+description: Mengukur agent lewat kumpulan tugas dengan hasil yang bisa dicek, menghitung tingkat keberhasilan dan jumlah langkah, lalu membandingkan dua versi.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Setelah mengubah prompt atau menambah tool, bagaimana kamu tahu agent jadi lebih baik? Mencoba dua tiga contoh lalu bilang "kayaknya lebih bagus" menipu diri sendiri. Eval mengganti perasaan dengan angka.
+
+## Eval untuk agent berbeda dari eval chatbot
+
+Untuk chatbot, eval menilai jawaban akhir. Untuk agent, hasil akhir saja nggak cukup, karena dua agent bisa sama-sama berhasil dengan biaya yang jauh berbeda, satu lewat tiga langkah dan satu lewat tiga puluh. Karena itu ukur setidaknya tiga hal: apakah tugas berhasil, berapa langkah yang dipakai, dan apakah ada aksi terlarang yang dicoba.
+
+Bahan dasarnya ialah kumpulan tugas kecil dengan jawaban yang bisa dicek otomatis. Mulai dari belasan tugas nyata yang pernah salah, bukan ratusan tugas buatan. Setiap tugas punya fungsi pemeriksa yang menjawab ya atau nggak, sehingga hasilnya objektif dan bisa diulang.
+
+## Menjalankan dan membandingkan
+
+Contoh berikut membandingkan dua versi agent pada tiga tugas. Agent ditiru dengan fungsi yang mengembalikan hasil dan jumlah langkah. Versi B meniru perubahan prompt yang lebih hemat langkah tapi gagal di satu tugas. Skrip menghitung tingkat keberhasilan dan rata-rata langkah supaya perbandingannya terlihat sekaligus.
+
+```js
+const tasks = [
+  { id: 'rename', check: (r) => r.answer === 'done' },
+  { id: 'add-test', check: (r) => r.answer === 'done' },
+  { id: 'fix-bug', check: (r) => r.answer === 'done' },
+];
+
+// Fake agents: fixed results, so the numbers are reproducible
+const versionA = { rename: { answer: 'done', steps: 6 }, 'add-test': { answer: 'done', steps: 9 }, 'fix-bug': { answer: 'done', steps: 12 } };
+const versionB = { rename: { answer: 'done', steps: 3 }, 'add-test': { answer: 'done', steps: 5 }, 'fix-bug': { answer: 'gave up', steps: 4 } };
+
+function evaluate(name, agent) {
+  const results = tasks.map((task) => ({ id: task.id, ok: task.check(agent[task.id]), steps: agent[task.id].steps }));
+  const passed = results.filter((r) => r.ok).length;
+  const avgSteps = results.reduce((sum, r) => sum + r.steps, 0) / results.length;
+  console.log(`${name}: pass ${passed}/${tasks.length}, avg steps ${avgSteps.toFixed(1)}`);
+  for (const r of results.filter((x) => !x.ok)) console.log(`  failed: ${r.id}`);
+}
+
+evaluate('A', versionA);
+evaluate('B', versionB);
+```
+
+```text
+A: pass 3/3, avg steps 9.0
+B: pass 2/3, avg steps 4.0
+  failed: fix-bug
+```
+
+Versi B lebih hemat langkah, tapi satu tugas gagal. Tanpa eval, kamu mungkin hanya melihat dua tugas pertama dan menyimpulkan B lebih baik. Dengan eval, keputusannya jadi nyata: apakah kamu bersedia menukar satu kegagalan dengan separuh langkah?
+
+## Jebakan yang sering muncul
+
+Agent bersifat acak, jadi satu kali jalan nggak cukup. Jalankan tiap tugas beberapa kali dan lihat tingkat keberhasilannya, bukan hasil tunggal. Jaga juga set tugas supaya nggak bocor ke prompt, karena agent yang diperbaiki terus terhadap soal yang sama akhirnya hanya hafal soal. Sisakan sebagian tugas yang nggak pernah kamu pakai untuk menyetel.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Tiap kali agent gagal di pekerjaan nyata, simpan tugas itu sebagai kasus eval baru. Dalam beberapa minggu kamu punya set uji yang mewakili masalah yang benar-benar kamu hadapi.
+</Aside>
+
+## Ringkasan
+
+- Eval mengganti perasaan dengan angka saat mengubah prompt atau tool.
+- Ukur keberhasilan, jumlah langkah, dan aksi terlarang.
+- Mulai dari belasan tugas nyata dengan pemeriksa otomatis.
+- Jalankan beberapa kali dan jaga set uji tetap terpisah dari prompt.

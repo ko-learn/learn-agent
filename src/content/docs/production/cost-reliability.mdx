@@ -1,0 +1,92 @@
+---
+title: Biaya dan Keandalan
+description: Menjaga agent tetap murah dan stabil lewat anggaran langkah dan token, deteksi loop yang berulang, dan retry dengan jeda yang bertambah.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Agent yang berputar semalaman bisa menghabiskan anggaran bulanan. Dua masalah paling umum di produksi ialah biaya yang membengkak dan loop yang nggak pernah selesai. Keduanya bisa dicegah dengan beberapa pagar sederhana.
+
+## Anggaran dan deteksi loop
+
+Pagar pertama ialah anggaran keras: jumlah langkah maksimum, total token maksimum, dan batas waktu. Begitu salah satunya terlewati, agent berhenti dan melaporkan alasannya. Anggaran yang terlalu longgar nggak berguna, jadi tetapkan dari data eval, misalnya dua kali rata-rata langkah tugas normal.
+
+Pagar kedua ialah deteksi pengulangan. Agent yang terjebak sering mengulang aksi yang sama dengan input yang sama, berharap hasilnya berubah. Deteksi sederhananya: ingat beberapa aksi terakhir, dan kalau aksi yang sama muncul tiga kali berturut-turut, hentikan atau minta manusia turun tangan. Pada contoh di bawah, agent mencoba membaca file yang nggak ada lagi dan lagi.
+
+```js
+function guard({ maxSteps, maxRepeats }) {
+  const recent = [];
+  return function check(action, step) {
+    const key = JSON.stringify(action);
+    recent.push(key);
+    const repeats = recent.slice(-maxRepeats).filter((k) => k === key).length;
+    if (step > maxSteps) return 'stop: step budget exceeded';
+    if (recent.length >= maxRepeats && repeats === maxRepeats) return 'stop: repeating the same action';
+    return 'ok';
+  };
+}
+
+const check = guard({ maxSteps: 10, maxRepeats: 3 });
+const actions = [
+  { tool: 'read_file', path: 'config.json' },
+  { tool: 'read_file', path: 'config.json' },
+  { tool: 'read_file', path: 'config.json' },
+];
+actions.forEach((action, i) => console.log(`step ${i + 1}:`, check(action, i + 1)));
+```
+
+```text
+step 1: ok
+step 2: ok
+step 3: stop: repeating the same action
+```
+
+Pada langkah ketiga loop terdeteksi. Pesan berhenti yang spesifik membantumu menyelidiki: apakah path-nya salah, atau tool-nya mengembalikan error yang samar?
+
+## Retry dengan backoff
+
+Panggilan ke model dan tool bisa gagal sementara karena rate limit atau jaringan. Coba lagi, tapi dengan jeda yang makin panjang supaya nggak membanjiri layanan yang sedang kewalahan. Cara umumnya backoff eksponensial: tunggu 1 detik, lalu 2, lalu 4. Tetapkan juga jumlah percobaan maksimum, dan jangan coba ulang error yang pasti gagal lagi, seperti input yang salah.
+
+```js
+const delays = (attempts, base) => Array.from({ length: attempts }, (_, i) => base * 2 ** i);
+
+async function withRetry(fn, attempts) {
+  const waits = delays(attempts - 1, 1);
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await fn(i + 1);
+    } catch (error) {
+      if (i === attempts - 1) throw error;
+      console.log(`attempt ${i + 1} failed (${error.message}), waiting ${waits[i]}s`);
+    }
+  }
+}
+
+const flaky = async (attempt) => {
+  if (attempt < 3) throw new Error('rate limited');
+  return 'ok on attempt ' + attempt;
+};
+
+console.log(await withRetry(flaky, 4));
+```
+
+```text
+attempt 1 failed (rate limited), waiting 1s
+attempt 2 failed (rate limited), waiting 2s
+ok on attempt 3
+```
+
+Dua kegagalan pertama menghasilkan jeda 1 lalu 2 detik, dan percobaan ketiga berhasil. Dalam kode sungguhan, jeda itu benar-benar ditunggu dan sering ditambah sedikit acak supaya banyak klien nggak mencoba ulang bersamaan.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Pasang batas biaya di dasbor penyedia model dan batas langkah di konfigurasi agent sebelum membiarkannya jalan tanpa pengawasan. Cek penggunaan token harian selama minggu pertama, dan telusuri sesi yang tiba-tiba jauh lebih mahal dari biasanya.
+</Aside>
+
+## Ringkasan
+
+- Pasang anggaran keras untuk langkah, token, dan waktu.
+- Deteksi aksi yang sama berulang dan hentikan loop yang terjebak.
+- Retry error sementara dengan jeda yang bertambah dan jumlah percobaan terbatas.
+- Jangan mengulang error yang pasti gagal lagi.

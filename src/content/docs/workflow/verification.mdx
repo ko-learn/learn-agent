@@ -1,0 +1,64 @@
+---
+title: Memverifikasi Hasil Agent
+description: Kenapa klaim selesai dari agent perlu dicek, dan cara membuat gerbang verifikasi yang menjalankan tes dan pemeriksaan sendiri sebelum menerima hasilnya.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Agent bisa menulis "sudah selesai, semua tes lulus" tanpa pernah menjalankan tes. Ia juga bisa menulis kode yang tampak benar tapi gagal di kasus tepi. Klaim bukan bukti. Bukti datang dari pemeriksaan yang kamu jalankan sendiri.
+
+## Gerbang verifikasi
+
+Gerbang verifikasi ialah kumpulan pemeriksaan otomatis yang harus lulus sebelum hasil diterima. Isinya biasanya tes, linter, dan pemeriksaan tipe. Yang penting, gerbang dijalankan oleh kode atau oleh kamu, bukan dilaporkan oleh agent. Agent boleh menjalankannya juga untuk memperbaiki diri, tapi keputusan akhir bergantung pada hasil yang kamu lihat.
+
+Contoh berikut mensimulasikan hasil kerja agent: fungsi `applyDiscount` yang dilaporkan "selesai". Tiga pemeriksaan dijalankan terhadapnya. Fungsi itu benar untuk kasus biasa tapi gagal untuk diskon 100 persen, kasus tepi yang sering terlewat.
+
+```js
+// Code the agent claims is finished
+function applyDiscount(price, percent) {
+  if (percent >= 100) return price; // bug: a 100% discount should give 0
+  return price - (price * percent) / 100;
+}
+
+const checks = [
+  ['10% off 200', () => applyDiscount(200, 10) === 180],
+  ['0% off 50', () => applyDiscount(50, 0) === 50],
+  ['100% off 80', () => applyDiscount(80, 100) === 0],
+];
+
+let failed = 0;
+for (const [name, check] of checks) {
+  const ok = check();
+  if (!ok) failed++;
+  console.log(ok ? 'PASS' : 'FAIL', name);
+}
+console.log(failed ? `rejected: ${failed} check(s) failed` : 'accepted');
+```
+
+```text
+PASS 10% off 200
+PASS 0% off 50
+FAIL 100% off 80
+rejected: 1 check(s) failed
+```
+
+Dua tes pertama lulus, jadi laporan "kebanyakan tes lulus" terdengar meyakinkan. Hanya tes ketiga yang membuka masalah. Itu alasan kamu perlu kasus tepi di gerbang: nol, kosong, batas atas, dan nilai yang nggak terduga.
+
+## Tes yang ditulis agent perlu dicurigai
+
+Kalau agent menulis kode dan tesnya sekaligus, tes itu bisa ikut salah dengan cara yang sama. Contohnya tes yang memeriksa bahwa fungsi mengembalikan apa pun yang dikembalikannya. Cara paling kuat ialah menulis atau meninjau tes lebih dulu, lalu meminta agent membuat kode yang membuatnya lulus. Bab tentang TDD di Learn Testing membahas alurnya.
+
+Periksa juga cakupan perubahan. Jalankan `git diff --stat` untuk melihat file apa saja yang berubah. Kalau tugasnya memperbaiki satu fungsi tapi diff-nya menyentuh sepuluh file, pasti ada yang perlu dijelaskan. Perhatikan pula tes yang dihapus atau dilonggarkan supaya lulus, karena itu cara tercepat untuk membuat gerbang tampak hijau.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Setelah agent bilang selesai, jalankan sendiri `npm test` dan `git diff --stat`. Cari tiga hal: tes yang dihapus atau di-skip, file yang nggak ada hubungannya dengan tugas, dan nilai yang ditulis keras agar tes lulus.
+</Aside>
+
+## Ringkasan
+
+- Klaim selesai dari agent belum jadi bukti.
+- Gerbang verifikasi menjalankan tes, linter, dan kasus tepi sebelum hasil diterima.
+- Tes buatan agent bisa ikut salah, jadi tinjau atau tulis tes lebih dulu.
+- Periksa diff untuk file asing dan tes yang dihapus atau dilonggarkan.

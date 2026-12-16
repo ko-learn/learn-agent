@@ -1,0 +1,229 @@
+---
+title: Learn Agent
+description: "Dasar membangun dan memakai AI agent dalam bahasa Indonesia: anatomi agent, context engineering, tool, izin dan sandbox, verifikasi hasil, eval, dan biaya, dengan contoh JavaScript tanpa API key."
+template: splash
+hero:
+  tagline: Pahami cara kerja AI agent dari dalam, supaya kamu tahu apa yang diizinkan, diperiksa, dan dibatasi. Semua contoh jalan tanpa API key.
+  image:
+    file: ../../assets/hero.svg
+    alt: ""
+  actions:
+    - text: Mulai belajar
+      link: getting-started/workflow-vs-agent/
+      icon: right-arrow
+    - text: Langsung ke Izin dan Sandbox
+      link: safety/permissions/
+      variant: minimal
+---
+
+import { Icon } from '@astrojs/starlight/components';
+
+<div class="home-stats">
+	<div><strong>12</strong><span>bab pendek</span></div>
+	<div><strong>6</strong><span>bagian materi</span></div>
+	<div><strong>17</strong><span>blok kode untuk dicoba</span></div>
+</div>
+
+## Isi materi
+
+<div class="home-chapters">
+
+<section class="chap" data-section="getting-started" data-total="2">
+<img class="chap__art" src="sections/getting-started.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Mulai
+
+<p class="chap__desc">Beda workflow dan agent, serta komponen yang membentuk satu agent.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Mulai">
+<form method="dialog" class="chap__dialog-head"><strong>Mulai</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="getting-started/workflow-vs-agent/" title="Beda program yang langkahnya ditentukan kode dan agent yang langkahnya dipilih model, serta cara memutuskan mana yang kamu butuhkan.">Workflow atau Agent</a><small>3 mnt</small></li>
+<li><a href="getting-started/anatomy/" title="Lima komponen yang membentuk agent, yaitu model, tool, loop, context, dan batas, ditulis sebagai satu fungsi kecil yang bisa kamu jalankan.">Anatomi Sebuah Agent</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="context" data-total="2">
+<img class="chap__art" src="sections/context.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Konteks
+
+<p class="chap__desc">Menyusun context window, anggaran token, memori, dan kompaksi.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Konteks">
+<form method="dialog" class="chap__dialog-head"><strong>Konteks</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="context/context-engineering/" title="Memilih apa yang masuk ke context window agent lewat anggaran token dan prioritas, supaya informasi penting nggak terdorong keluar.">Context Engineering</a><small>3 mnt</small></li>
+<li><a href="context/memory-compaction/" title="Cara meringkas riwayat percakapan yang panjang tanpa kehilangan fakta penting, dengan fakta yang disematkan dan ringkasan bagian lama.">Memori dan Kompaksi</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="tools" data-total="2">
+<img class="chap__art" src="sections/tools.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Tool
+
+<p class="chap__desc">Merancang tool yang jelas, menangani hasil besar, dan memulihkan error.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Tool">
+<form method="dialog" class="chap__dialog-head"><strong>Tool</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="tools/designing-tools/" title="Cara menulis nama, deskripsi, dan validasi input tool supaya model memakainya dengan benar, dan pesan error yang membantu model memperbaiki diri.">Merancang Tool</a><small>3 mnt</small></li>
+<li><a href="tools/tool-results/" title="Memangkas output tool yang besar dengan menyisakan awal dan akhir, memberi tahu model bagian mana yang terpotong, dan memulihkan error.">Hasil Tool dan Error</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="safety" data-total="2">
+<img class="chap__art" src="sections/safety.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Izin dan Keamanan
+
+<p class="chap__desc">Allowlist perintah, sandbox, dan pertahanan terhadap prompt injection.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Izin dan Keamanan">
+<form method="dialog" class="chap__dialog-head"><strong>Izin dan Keamanan</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="safety/permissions/" title="Cara menyaring perintah agent dengan allowlist, meminta persetujuan untuk aksi berisiko, dan menjalankan agent di sandbox yang bisa dibuang.">Izin dan Sandbox</a><small>3 mnt</small></li>
+<li><a href="safety/prompt-injection/" title="Kenapa teks dari luar bisa membajak agent, dan pertahanan sederhana berupa pelacakan sumber yang nggak tepercaya dan persetujuan untuk aksi berefek samping.">Prompt Injection di Agent</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="workflow" data-total="2">
+<img class="chap__art" src="sections/workflow.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Alur Kerja
+
+<p class="chap__desc">Menulis tugas yang bisa dikerjakan agent dan memverifikasi hasilnya.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Alur Kerja">
+<form method="dialog" class="chap__dialog-head"><strong>Alur Kerja</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="workflow/task-brief/" title="Struktur tugas yang bisa dikerjakan agent dengan benar, yaitu tujuan, konteks, batasan, dan kriteria selesai, beserta pemeriksa sederhana untuk menilai kelengkapannya.">Menulis Tugas untuk Agent</a><small>3 mnt</small></li>
+<li><a href="workflow/verification/" title="Kenapa klaim selesai dari agent perlu dicek, dan cara membuat gerbang verifikasi yang menjalankan tes dan pemeriksaan sendiri sebelum menerima hasilnya.">Memverifikasi Hasil Agent</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="production" data-total="2">
+<img class="chap__art" src="sections/production.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Produksi
+
+<p class="chap__desc">Mengevaluasi agent, menjaga biaya, dan menahan loop yang lepas kendali.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Produksi">
+<form method="dialog" class="chap__dialog-head"><strong>Produksi</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="production/agent-evals/" title="Mengukur agent lewat kumpulan tugas dengan hasil yang bisa dicek, menghitung tingkat keberhasilan dan jumlah langkah, lalu membandingkan dua versi.">Mengevaluasi Agent</a><small>3 mnt</small></li>
+<li><a href="production/cost-reliability/" title="Menjaga agent tetap murah dan stabil lewat anggaran langkah dan token, deteksi loop yang berulang, dan retry dengan jeda yang bertambah.">Biaya dan Keandalan</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+</div>
+
+<div class="home-sample">
+
+<div class="home-sample__text">
+
+## Seperti ini isi babnya
+
+Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
+
+<a class="sample-link" href="safety/permissions/">Dari bab Izin dan Persetujuan</a>
+
+</div>
+
+<div class="hero-term"><div class="hero-term__bar"><span>allowlist.js</span></div><pre>{"const allow = ['read_file', 'run_tests'];\nconsole.log(allow.includes('delete_file'));"}</pre><pre>{"false"}</pre></div>
+
+</div>
+
+## Cocok untuk siapa
+
+<div class="fit">
+<div><Icon name="open-book" /><strong>Cocok untuk</strong><ul><li>Developer yang mulai memberi tugas ke coding agent</li><li>Yang ingin membangun agent sendiri</li><li>Yang bertanggung jawab atas hasil kerja agent</li></ul></div>
+<div><Icon name="setting" /><strong>Perlu disiapkan</strong><ul><li>JavaScript dasar dan Node.js 22 ke atas</li><li>Pernah memakai chatbot atau coding agent</li><li>API key nggak perlu, model di contoh ditiru</li></ul></div>
+<div><Icon name="approve-check" /><strong>Setelah selesai</strong><ul><li>Paham komponen dan batas sebuah agent</li><li>Bisa merancang izin dan verifikasi</li><li>Bisa mengukur agent dengan eval</li></ul></div>
+</div>
+
+## Jalur belajar
+
+<ol class="path">
+<li><strong>Mulai</strong><span><a href="getting-started/workflow-vs-agent/">Workflow atau Agent</a><a href="getting-started/anatomy/">Anatomi Sebuah Agent</a></span></li>
+<li><strong>Konteks</strong><span><a href="context/context-engineering/">Context Engineering</a><a href="context/memory-compaction/">Memori dan Kompaksi</a></span></li>
+<li><strong>Tool</strong><span><a href="tools/designing-tools/">Merancang Tool</a><a href="tools/tool-results/">Hasil Tool dan Error</a></span></li>
+<li><strong>Izin dan Keamanan</strong><span><a href="safety/permissions/">Izin dan Sandbox</a><a href="safety/prompt-injection/">Prompt Injection di Agent</a></span></li>
+<li><strong>Alur Kerja</strong><span><a href="workflow/task-brief/">Menulis Tugas untuk Agent</a><a href="workflow/verification/">Memverifikasi Hasil Agent</a></span></li>
+<li><strong>Produksi</strong><span><a href="production/agent-evals/">Mengevaluasi Agent</a><a href="production/cost-reliability/">Biaya dan Keandalan</a></span></li>
+</ol>
+
+## Cara belajar di sini
+
+<div class="how">
+<div><Icon name="document" /><strong>Bab pendek</strong><span>Rata-rata 3 menit per bab</span></div>
+<div><Icon name="laptop" /><strong>Bisa dicoba</strong><span>Contoh jalan di komputermu</span></div>
+<div><Icon name="approve-check" /><strong>Output dicek</strong><span>Cocokkan hasil baris demi baris</span></div>
+<div><Icon name="star" /><strong>Progres tersimpan</strong><span>Centang bab di browsermu</span></div>
+</div>
+
+## Pertanyaan umum
+
+<div class="faq">
+<details>
+<summary>Perlu API key?</summary>
+<p>Nggak. Model di contoh ditiru dengan skenario tetap, jadi hasilnya bisa dicocokkan baris demi baris.</p>
+</details>
+<details>
+<summary>Bedanya dengan Learn LLM?</summary>
+<p>Learn LLM membahas model dan cara memanggilnya. Di sini fokusnya agent: konteks, tool, izin, verifikasi, dan eval.</p>
+</details>
+<details>
+<summary>Apa isinya cepat basi?</summary>
+<p>Framework agent berubah tiap bulan, jadi bagian ini membahas konsep yang bertahan, bukan satu produk.</p>
+</details>
+</div>
+
+<div class="cta">
+<div><strong>Mulai dari bab 1</strong><span>Workflow atau Agent</span></div>
+<a href="getting-started/workflow-vs-agent/">Buka bab</a>
+</div>

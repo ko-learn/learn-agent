@@ -1,0 +1,71 @@
+---
+title: Context Engineering
+description: Memilih apa yang masuk ke context window agent lewat anggaran token dan prioritas, supaya informasi penting nggak terdorong keluar.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Context window ibarat meja kerja yang ukurannya terbatas. Agent yang bagus bukan yang menaruh semua berkas di meja, tapi yang menaruh berkas yang tepat. Itu inti context engineering.
+
+## Anggaran token
+
+Setiap potongan informasi punya ongkos, yaitu jumlah token yang dimakannya. Cara kasar menghitungnya ialah membagi jumlah karakter dengan empat. Untuk keputusan desain itu cukup, sementara hitungan resmi bisa kamu minta dari API saat dibutuhkan. Dengan anggaran tetap, pertanyaannya jadi sederhana: dari semua potongan yang tersedia, mana yang masuk?
+
+Contoh berikut menyusun context dari daftar potongan. Tiap potongan punya prioritas, dan potongan berprioritas rendah dibuang lebih dulu saat anggaran habis. Urutan asli dipertahankan supaya prompt tetap terbaca masuk akal.
+
+```js
+const estimateTokens = (text) => Math.ceil(text.length / 4);
+
+function pack(pieces, budget) {
+  const byPriority = [...pieces].sort((a, b) => b.priority - a.priority);
+  const chosen = new Set();
+  let used = 0;
+  for (const piece of byPriority) {
+    const cost = estimateTokens(piece.text);
+    if (used + cost <= budget) {
+      chosen.add(piece);
+      used += cost;
+    }
+  }
+  return { kept: pieces.filter((p) => chosen.has(p)), used };
+}
+
+const pieces = [
+  { name: 'system rules', priority: 10, text: 'Never delete files. Ask before running tests.' },
+  { name: 'task', priority: 9, text: 'Fix the failing test in cart.test.js.' },
+  { name: 'cart.js', priority: 7, text: 'export function total(items) { return items.reduce((s, i) => s + i.price, 0); }' },
+  { name: 'old chat', priority: 2, text: 'We talked about lunch options for twenty minutes. '.repeat(6) },
+  { name: 'readme', priority: 3, text: 'A shop cart library. '.repeat(10) },
+];
+
+const { kept, used } = pack(pieces, 60);
+console.log('kept:', kept.map((p) => p.name).join(', '));
+console.log('tokens used:', used);
+```
+
+```text
+kept: system rules, task, cart.js
+tokens used: 42
+```
+
+Pada hasil di atas, `old chat` dan `readme` tersingkir. Itu keputusan yang bisa kamu pertanggungjawabkan: aturan, tugas, dan kode yang sedang dikerjakan masih ada, dan obrolan soal makan siang nggak mengubah apa pun.
+
+## Apa yang diprioritaskan
+
+Aturan dan tugas selalu menang, karena tanpa itu agent kehilangan arah. Setelahnya, kode yang sedang dikerjakan lebih berharga daripada dokumentasi umum, dan hasil tool terbaru lebih berharga daripada obrolan lama. Obrolan yang sudah selesai paling pantas dibuang atau diringkas, topik berikutnya membahas caranya.
+
+Perhatikan juga posisi. Model cenderung memberi perhatian lebih pada awal dan akhir context, sementara bagian tengah yang panjang lebih mudah terlewat. Taruh aturan di awal dan tugas yang sedang berjalan di akhir. Hindari memasukkan satu file raksasa utuh kalau yang dibutuhkan cuma satu fungsi di dalamnya.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Kalau agent mulai mengulang pertanyaan yang sudah kamu jawab atau melupakan aturan proyek, curigai context yang penuh. Ringkas atau mulai sesi baru, dan pindahkan aturan penting ke file instruksi proyek supaya selalu dimuat di awal.
+</Aside>
+
+## Ringkasan
+
+- Context window terbatas, jadi isinya harus dipilih dengan sengaja.
+- Hitung ongkos tiap potongan dalam token dan beri prioritas.
+- Aturan dan tugas diprioritaskan, obrolan lama dibuang lebih dulu.
+- Taruh instruksi penting di awal dan tugas aktif di akhir.
+- Masukkan bagian file yang relevan, bukan seluruh isinya.

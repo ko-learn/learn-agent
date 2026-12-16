@@ -1,0 +1,62 @@
+---
+title: Menulis Tugas untuk Agent
+description: Struktur tugas yang bisa dikerjakan agent dengan benar, yaitu tujuan, konteks, batasan, dan kriteria selesai, beserta pemeriksa sederhana untuk menilai kelengkapannya.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Sebagian besar hasil agent yang mengecewakan berawal dari tugas yang kabur. "Perbaiki bug login" terdengar jelas bagi kamu yang sudah tahu konteksnya, tapi bagi agent itu cuma sepotong kalimat. Agent akan mengisi kekosongannya dengan tebakan.
+
+## Empat bagian tugas
+
+Tugas yang baik punya empat bagian. Tujuan menjelaskan hasil yang kamu mau, bukan langkah yang kamu bayangkan. Konteks memberi tahu di mana pekerjaan berlangsung: file mana yang relevan, perintah apa untuk menjalankan tes, dan keputusan lama yang perlu dihormati. Batasan menyebut apa yang jangan disentuh, misalnya "jangan ubah skema database" atau "jangan tambah dependency". Kriteria selesai menyebut bukti yang menandakan tugasnya beres, idealnya perintah yang bisa dijalankan dan hasil yang diharapkan.
+
+Bagian terakhir paling sering terlewat dan paling menentukan. Tanpa kriteria selesai, agent berhenti saat ia merasa cukup. Dengan kriteria seperti "`npm test` lulus dan tes baru untuk kasus keranjang kosong ada", agent punya target yang bisa diperiksa, dan kamu punya cara memverifikasi tanpa membaca semua kodenya.
+
+## Memeriksa tugas sebelum dikirim
+
+Kamu bisa memeriksa kelengkapan tugas dengan skrip kecil sebelum menyerahkannya. Contoh di bawah mengecek empat bagian tadi dan melaporkan yang hilang. Pemeriksa yang asli bisa jauh lebih canggih, tapi kebiasaannya yang penting: menulis tugas dengan bagian yang tetap.
+
+```js
+const required = ['goal', 'context', 'constraints', 'done'];
+
+function review(brief) {
+  const missing = required.filter((key) => !brief[key] || brief[key].trim().length < 10);
+  return missing.length ? `missing: ${missing.join(', ')}` : 'ready';
+}
+
+const vague = { goal: 'Fix the login bug' };
+const clear = {
+  goal: 'Users with an uppercase email cannot log in. Make login case-insensitive for emails.',
+  context: 'Login lives in src/auth.js. Run tests with npm test; see test/auth.test.js.',
+  constraints: 'Do not change the users table. Do not add dependencies.',
+  done: 'npm test passes and a new test covers "USER@EXAMPLE.COM".',
+};
+
+console.log('vague:', review(vague));
+console.log('clear:', review(clear));
+```
+
+```text
+vague: missing: context, constraints, done
+clear: ready
+```
+
+Tugas yang pertama kehilangan tiga bagian, jadi agent harus menebak lokasi kode, batasan, dan kapan harus berhenti. Tugas kedua juga menyebut gejala yang spesifik, huruf besar pada email, bukan cuma "bug login".
+
+## Pecah tugas yang besar
+
+Satu tugas sebaiknya muat dalam satu sesi dan menghasilkan satu perubahan yang bisa kamu tinjau. Kalau kamu menulis "migrasikan seluruh aplikasi ke TypeScript", pecahlah jadi langkah kecil yang masing-masing punya kriteria selesai sendiri. Agent bekerja jauh lebih andal pada tugas kecil yang jelas, dan hasilnya lebih mudah ditinjau. Kamu juga bisa menghentikan di tengah tanpa kehilangan semuanya.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Sebelum menekan kirim, baca tugasmu dan tanyakan: kalau orang asing membacanya, apakah ia tahu kapan harus berhenti? Kalau belum, tambahkan perintah verifikasi seperti `npm test` atau `npm run lint` beserta hasil yang kamu harapkan.
+</Aside>
+
+## Ringkasan
+
+- Tugas kabur membuat agent menebak, dan tebakan sering salah.
+- Tulis empat bagian: tujuan, konteks, batasan, kriteria selesai.
+- Kriteria selesai sebaiknya berupa perintah yang bisa dijalankan.
+- Pecah tugas besar jadi langkah kecil yang bisa ditinjau satu per satu.

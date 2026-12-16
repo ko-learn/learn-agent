@@ -1,0 +1,88 @@
+---
+title: Hasil Tool dan Error
+description: Memangkas output tool yang besar dengan menyisakan awal dan akhir, memberi tahu model bagian mana yang terpotong, dan memulihkan error.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Hasil tool masuk ke context window sama seperti pesan lain. Satu perintah yang mencetak sepuluh ribu baris log bisa mengusir semua hal penting dari context dalam satu putaran. Mengatur hasil tool sama pentingnya dengan merancang tool-nya.
+
+## Pangkas dengan jujur
+
+Strategi umum ialah menyisakan bagian awal dan akhir, lalu menulis jelas bahwa ada bagian yang dibuang. Awal biasanya memuat konteks, dan akhir memuat hasil atau error terakhir. Kata "jelas" penting: kalau pemotongan nggak diberi tanda, model mengira ia melihat seluruh output dan bisa mengambil kesimpulan keliru dari data yang nggak lengkap.
+
+```js
+function truncate(text, maxLines) {
+  const lines = text.split('\n');
+  if (lines.length <= maxLines) return text;
+  const head = Math.ceil(maxLines / 2);
+  const tail = maxLines - head;
+  const omitted = lines.length - maxLines;
+  return [...lines.slice(0, head), `... ${omitted} lines omitted, ask for a range to see them ...`, ...lines.slice(-tail)].join('\n');
+}
+
+const log = Array.from({ length: 100 }, (_, i) => `line ${i + 1}`).join('\n');
+console.log(truncate(log, 6));
+```
+
+```text
+line 1
+line 2
+line 3
+... 94 lines omitted, ask for a range to see them ...
+line 98
+line 99
+line 100
+```
+
+Pesan di tengah memberi tahu model apa yang bisa dilakukan berikutnya: meminta rentang tertentu. Cara ini lebih baik daripada memotong diam-diam, dan jauh lebih murah daripada memasukkan seluruh log.
+
+Aturan praktis untuk batasnya: sisakan cukup baris agar error terakhir hampir selalu ikut terlihat, dan tetapkan batas yang sama di semua tool supaya perilakunya mudah ditebak. Kalau hasilnya berupa data terstruktur seperti daftar, lebih baik ringkas per item daripada memotong di tengah satu item. Dan simpan versi lengkapnya di file sementara, sehingga agent bisa membukanya lagi dengan perintah baca yang menyebut rentang baris.
+
+## Error sebagai hasil
+
+Saat tool gagal, jangan hentikan agent dengan exception. Kembalikan error sebagai hasil biasa, lengkap dengan petunjuk. Model sering bisa memulihkan diri: ia menyadari path-nya salah, lalu mencoba lagi dengan path yang benar. Bedakan juga error yang bisa dicoba ulang, seperti timeout sementara, dari error yang pasti gagal lagi, seperti file yang memang nggak ada.
+
+```js
+function readFile(path, files) {
+  if (!(path in files)) {
+    const hint = Object.keys(files).filter((name) => name.endsWith(path.split('/').pop()));
+    return { ok: false, error: `file not found: ${path}`, hint: hint.length ? `did you mean ${hint[0]}?` : 'run list_files first' };
+  }
+  return { ok: true, content: files[path] };
+}
+
+const files = { 'src/app.js': 'console.log(1)' };
+console.log(readFile('app.js', files));
+console.log(readFile('src/app.js', files));
+console.log(readFile('missing.txt', files));
+```
+
+```text
+{
+  ok: false,
+  error: 'file not found: app.js',
+  hint: 'did you mean src/app.js?'
+}
+{ ok: true, content: 'console.log(1)' }
+{
+  ok: false,
+  error: 'file not found: missing.txt',
+  hint: 'run list_files first'
+}
+```
+
+Field `hint` mengubah jalan buntu menjadi langkah berikutnya. Tanpa itu, model cenderung mengulang panggilan yang sama atau mengarang isi file.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Kalau agent tampak berputar-putar di perintah yang gagal, baca output error aslinya. Sering kali pesan errornya terpotong atau terlalu samar. Jalankan perintah itu sendiri di terminal dan lihat apakah informasi yang kamu dapat lebih jelas daripada yang diterima agent.
+</Aside>
+
+## Ringkasan
+
+- Output besar memakan context, jadi pangkas dengan menyisakan awal dan akhir.
+- Tandai dengan jelas bagian yang dibuang dan beri cara melihatnya.
+- Kembalikan error sebagai hasil biasa supaya model bisa memulihkan diri.
+- Tambahkan petunjuk pada error agar model punya langkah berikutnya.

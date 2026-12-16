@@ -1,0 +1,89 @@
+---
+title: Anatomi Sebuah Agent
+description: Lima komponen yang membentuk agent, yaitu model, tool, loop, context, dan batas, ditulis sebagai satu fungsi kecil yang bisa kamu jalankan.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Semua agent, dari yang sederhana sampai coding agent besar, tersusun dari komponen yang sama. Kalau kamu hafal komponennya, produk agent baru apa pun jadi mudah dibaca.
+
+## Lima komponen
+
+Model memutuskan aksi berikutnya. Tool ialah fungsi yang boleh dipanggil model, misalnya membaca file atau menjalankan perintah. Loop mengulang siklus "model memilih, kode menjalankan" sampai selesai. Context berisi seluruh riwayat pesan yang dikirim ke model di setiap putaran. Batas ialah aturan yang menghentikan agent: jumlah langkah maksimum, daftar tool yang diizinkan, dan izin dari manusia.
+
+Fungsi `runAgent` di bawah memuat kelimanya. Perhatikan bahwa model nggak pernah menjalankan apa pun sendiri. Ia hanya mengembalikan teks yang menyebut tool dan inputnya, lalu kodemu yang memutuskan apakah aksi itu benar-benar dijalankan.
+
+```js
+function runAgent({ model, tools, task, maxSteps = 5 }) {
+  const messages = [{ role: 'user', content: task }];
+  for (let step = 1; step <= maxSteps; step++) {
+    const action = model(messages);
+    messages.push({ role: 'assistant', content: JSON.stringify(action) });
+    if (action.tool === 'finish') return { answer: action.input, steps: step };
+    const tool = tools[action.tool];
+    const result = tool ? tool(action.input) : `error: unknown tool ${action.tool}`;
+    messages.push({ role: 'tool', content: result });
+  }
+  return { answer: null, steps: maxSteps, reason: 'step limit reached' };
+}
+
+const tools = { list_files: () => 'README.md, index.js' };
+
+// Scripted model: look once, then answer using the tool result
+const model = (messages) =>
+  messages.length === 1
+    ? { tool: 'list_files', input: '.' }
+    : { tool: 'finish', input: `Found: ${messages.at(-1).content}` };
+
+console.log(runAgent({ model, tools, task: 'What files are here?' }));
+```
+
+```text
+{ answer: 'Found: README.md, index.js', steps: 2 }
+```
+
+## Satu putaran, langkah demi langkah
+
+Ikuti kode di atas. Putaran pertama, model melihat satu pesan dari pengguna dan memilih `list_files`. Kode menjalankan tool itu dan menambahkan hasilnya ke `messages`. Putaran kedua, model melihat tiga pesan: tugas, aksinya sendiri, dan hasil tool. Kali ini ia punya cukup informasi, jadi memilih `finish`. Model nggak punya ingatan di antara dua panggilan. Satu-satunya "ingatannya" ialah array `messages` yang kamu kirim ulang setiap kali.
+
+## Batas yang menyelamatkan
+
+Sekarang bayangkan modelnya bingung dan terus memanggil tool yang sama. Tanpa batas, loop itu jalan selamanya dan menghabiskan uangmu. Parameter `maxSteps` memotongnya. Contoh berikut memakai model yang nggak pernah selesai.
+
+```js
+function runAgent({ model, tools, task, maxSteps = 5 }) {
+  const messages = [{ role: 'user', content: task }];
+  for (let step = 1; step <= maxSteps; step++) {
+    const action = model(messages);
+    messages.push({ role: 'assistant', content: JSON.stringify(action) });
+    if (action.tool === 'finish') return { answer: action.input, steps: step };
+    const tool = tools[action.tool];
+    messages.push({ role: 'tool', content: tool ? tool(action.input) : 'error: unknown tool' });
+  }
+  return { answer: null, steps: maxSteps, reason: 'step limit reached' };
+}
+
+const stuckModel = () => ({ tool: 'list_files', input: '.' });
+const tools = { list_files: () => 'README.md' };
+console.log(runAgent({ model: stuckModel, tools, task: 'Never ends', maxSteps: 3 }));
+```
+
+```text
+{ answer: null, steps: 3, reason: 'step limit reached' }
+```
+
+Perhatikan juga tool yang nggak dikenal. Kode mengembalikan pesan error sebagai hasil tool, bukan melempar exception, sehingga model punya kesempatan memperbaiki dirinya di putaran berikutnya.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Cari tahu batas apa yang aktif di agent yang kamu pakai: berapa langkah maksimum, tool apa yang bisa dipanggil tanpa bertanya, dan di mana log aksinya. Kalau agent punya riwayat aksi, baca daftar perintah yang dijalankan, bukan hanya ringkasan akhirnya.
+</Aside>
+
+## Ringkasan
+
+- Agent tersusun dari model, tool, loop, context, dan batas.
+- Model hanya mengusulkan aksi, kodemulah yang menjalankannya.
+- Context ialah riwayat pesan yang tumbuh di setiap putaran.
+- Batas langkah dan daftar tool mencegah loop yang lepas kendali.
+- Error dari tool dikembalikan sebagai hasil supaya model bisa memperbaiki langkahnya.
