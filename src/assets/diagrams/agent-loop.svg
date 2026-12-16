@@ -1,0 +1,47 @@
+<svg width="927pt" height="581pt"
+ viewBox="0.00 0.00 927.00 581.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 552.18)">
+<title>G</title>
+<text xml:space="preserve" text-anchor="middle" x="434.65" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Ulangi sampai selesai atau batas langkah tercapai</text>
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M138.48,-318.49C138.48,-318.49 12.11,-318.49 12.11,-318.49 6.11,-318.49 0.11,-312.49 0.11,-306.49 0.11,-306.49 0.11,-251.29 0.11,-251.29 0.11,-245.29 6.11,-239.29 12.11,-239.29 12.11,-239.29 138.48,-239.29 138.48,-239.29 144.48,-239.29 150.48,-245.29 150.48,-251.29 150.48,-251.29 150.48,-306.49 150.48,-306.49 150.48,-312.49 144.48,-318.49 138.48,-318.49"/>
+<text xml:space="preserve" text-anchor="middle" x="75.29" y="-269.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Riwayat</text>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M346.14,-354.49C346.14,-354.49 216.44,-354.49 216.44,-354.49 210.44,-354.49 204.44,-348.49 204.44,-342.49 204.44,-342.49 204.44,-215.29 204.44,-215.29 204.44,-209.29 210.44,-203.29 216.44,-203.29 216.44,-203.29 346.14,-203.29 346.14,-203.29 352.14,-203.29 358.14,-209.29 358.14,-215.29 358.14,-215.29 358.14,-342.49 358.14,-342.49 358.14,-348.49 352.14,-354.49 346.14,-354.49"/>
+<text xml:space="preserve" text-anchor="middle" x="281.29" y="-305.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Model</text>
+<text xml:space="preserve" text-anchor="middle" x="281.29" y="-269.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">memilih</text>
+<text xml:space="preserve" text-anchor="middle" x="281.29" y="-233.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">tindakan</text>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#9b2774" stroke-width="3" d="M151.97,-278.89C163.29,-278.89 175.09,-278.89 186.74,-278.89"/>
+<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="186.5,-283.09 198.5,-278.89 186.5,-274.69 186.5,-283.09"/>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M604.13,-354.49C604.13,-354.49 424.46,-354.49 424.46,-354.49 418.46,-354.49 412.46,-348.49 412.46,-342.49 412.46,-342.49 412.46,-215.29 412.46,-215.29 412.46,-209.29 418.46,-203.29 424.46,-203.29 424.46,-203.29 604.13,-203.29 604.13,-203.29 610.13,-203.29 616.13,-209.29 616.13,-215.29 616.13,-215.29 616.13,-342.49 616.13,-342.49 616.13,-348.49 610.13,-354.49 604.13,-354.49"/>
+<text xml:space="preserve" text-anchor="middle" x="514.29" y="-305.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Program</text>
+<text xml:space="preserve" text-anchor="middle" x="514.29" y="-269.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">menjalankan</text>
+<text xml:space="preserve" text-anchor="middle" x="514.29" y="-233.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">alat</text>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#9b2774" stroke-width="3" d="M359.53,-278.89C370.9,-278.89 382.81,-278.89 394.78,-278.89"/>
+<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="394.53,-283.09 406.53,-278.89 394.53,-274.69 394.53,-283.09"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M857.07,-336.49C857.07,-336.49 681.52,-336.49 681.52,-336.49 675.52,-336.49 669.52,-330.49 669.52,-324.49 669.52,-324.49 669.52,-233.29 669.52,-233.29 669.52,-227.29 675.52,-221.29 681.52,-221.29 681.52,-221.29 857.07,-221.29 857.07,-221.29 863.07,-221.29 869.07,-227.29 869.07,-233.29 869.07,-233.29 869.07,-324.49 869.07,-324.49 869.07,-330.49 863.07,-336.49 857.07,-336.49"/>
+<text xml:space="preserve" text-anchor="middle" x="769.29" y="-287.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Hasil masuk</text>
+<text xml:space="preserve" text-anchor="middle" x="769.29" y="-251.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">riwayat</text>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#9b2774" stroke-width="3" d="M617.47,-278.89C628.84,-278.89 640.49,-278.89 652.02,-278.89"/>
+<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="651.66,-283.09 663.66,-278.89 651.66,-274.69 651.66,-283.09"/>
+</g>
+</g>
+</svg>

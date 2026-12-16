@@ -30,6 +30,8 @@ Tabel seperti ini bisa kamu tuliskan sebagai aturan di konfigurasi agent, sehing
 
 Di contoh ini, tiap tindakan dicek terhadap daftar sebelum dijalankan. Tindakan yang nggak dikenal diperlakukan sebagai berisiko, jadi sistem gagal ke arah aman.
 
+![Alur persetujuan tindakan](../../../assets/diagrams/approval-flow.svg)
+
 ```js
 const POLICY = {
   readFile: 'auto',

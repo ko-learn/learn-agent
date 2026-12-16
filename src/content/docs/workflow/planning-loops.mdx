@@ -15,6 +15,8 @@ Di balik semua agent ada satu pola sederhana: ulangi "putuskan langkah, jalankan
 
 Setiap putaran, model menerima riwayat sejauh ini lalu memilih tindakan: memanggil alat atau menyatakan selesai. Program menjalankan alat itu, menambahkan hasilnya ke riwayat, dan memulai putaran berikutnya. Model sendiri nggak menjalankan apa pun. Programmu yang melakukannya.
 
+![Loop dasar agent](../../../assets/diagrams/agent-loop.svg)
+
 ```js
 const script = [
   { tool: 'listFiles' },
