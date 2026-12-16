@@ -13,7 +13,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Learn Agent',
-			description: "The basics of building and using AI agents in English: agent anatomy, context engineering, tools, permissions and sandboxes, verifying results, evals, and cost, with JavaScript examples that need no API key.",
+			description: "The basics of building and using AI agents: agent anatomy, context engineering, tools, permissions and sandboxes, verifying results, evals, and cost, with JavaScript examples that need no API key.",
 			defaultLocale: 'root',
 			locales: { root: { label: 'English', lang: 'en' } },
 			lastUpdated: false,

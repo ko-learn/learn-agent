@@ -1,47 +1,45 @@
-<svg width="927pt" height="581pt"
- viewBox="0.00 0.00 927.00 581.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 552.18)">
+<svg width="962pt" height="601pt"
+ viewBox="0.00 0.00 962.00 601.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 571.92)">
 <title>G</title>
-<text xml:space="preserve" text-anchor="middle" x="434.65" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Ulangi sampai selesai atau batas langkah tercapai</text>
+<text xml:space="preserve" text-anchor="middle" x="452.2" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Repeat until done or the step limit is reached</text>
 <g id="node1" class="node">
 <title>n0</title>
-<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M138.48,-318.49C138.48,-318.49 12.11,-318.49 12.11,-318.49 6.11,-318.49 0.11,-312.49 0.11,-306.49 0.11,-306.49 0.11,-251.29 0.11,-251.29 0.11,-245.29 6.11,-239.29 12.11,-239.29 12.11,-239.29 138.48,-239.29 138.48,-239.29 144.48,-239.29 150.48,-245.29 150.48,-251.29 150.48,-251.29 150.48,-306.49 150.48,-306.49 150.48,-312.49 144.48,-318.49 138.48,-318.49"/>
-<text xml:space="preserve" text-anchor="middle" x="75.29" y="-269.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Riwayat</text>
+<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M128.59,-328.36C128.59,-328.36 12.19,-328.36 12.19,-328.36 6.19,-328.36 0.19,-322.36 0.19,-316.36 0.19,-316.36 0.19,-261.16 0.19,-261.16 0.19,-255.16 6.19,-249.16 12.19,-249.16 12.19,-249.16 128.59,-249.16 128.59,-249.16 134.59,-249.16 140.59,-255.16 140.59,-261.16 140.59,-261.16 140.59,-316.36 140.59,-316.36 140.59,-322.36 134.59,-328.36 128.59,-328.36"/>
+<text xml:space="preserve" text-anchor="middle" x="70.39" y="-279.76" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">History</text>
 </g>
 <g id="node2" class="node">
 <title>n1</title>
-<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M346.14,-354.49C346.14,-354.49 216.44,-354.49 216.44,-354.49 210.44,-354.49 204.44,-348.49 204.44,-342.49 204.44,-342.49 204.44,-215.29 204.44,-215.29 204.44,-209.29 210.44,-203.29 216.44,-203.29 216.44,-203.29 346.14,-203.29 346.14,-203.29 352.14,-203.29 358.14,-209.29 358.14,-215.29 358.14,-215.29 358.14,-342.49 358.14,-342.49 358.14,-348.49 352.14,-354.49 346.14,-354.49"/>
-<text xml:space="preserve" text-anchor="middle" x="281.29" y="-305.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Model</text>
-<text xml:space="preserve" text-anchor="middle" x="281.29" y="-269.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">memilih</text>
-<text xml:space="preserve" text-anchor="middle" x="281.29" y="-233.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">tindakan</text>
+<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M382.17,-346.36C382.17,-346.36 206.62,-346.36 206.62,-346.36 200.62,-346.36 194.62,-340.36 194.62,-334.36 194.62,-334.36 194.62,-243.16 194.62,-243.16 194.62,-237.16 200.62,-231.16 206.62,-231.16 206.62,-231.16 382.17,-231.16 382.17,-231.16 388.17,-231.16 394.17,-237.16 394.17,-243.16 394.17,-243.16 394.17,-334.36 394.17,-334.36 394.17,-340.36 388.17,-346.36 382.17,-346.36"/>
+<text xml:space="preserve" text-anchor="middle" x="294.39" y="-297.76" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Model picks</text>
+<text xml:space="preserve" text-anchor="middle" x="294.39" y="-261.76" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">an action</text>
 </g>
 <g id="edge1" class="edge">
 <title>n0&#45;&gt;n1</title>
-<path fill="none" stroke="#9b2774" stroke-width="3" d="M151.97,-278.89C163.29,-278.89 175.09,-278.89 186.74,-278.89"/>
-<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="186.5,-283.09 198.5,-278.89 186.5,-274.69 186.5,-283.09"/>
+<path fill="none" stroke="#9b2774" stroke-width="3" d="M141.94,-288.76C153.2,-288.76 165.1,-288.76 177.09,-288.76"/>
+<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="176.89,-292.96 188.89,-288.76 176.89,-284.56 176.89,-292.96"/>
 </g>
 <g id="node3" class="node">
 <title>n2</title>
-<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M604.13,-354.49C604.13,-354.49 424.46,-354.49 424.46,-354.49 418.46,-354.49 412.46,-348.49 412.46,-342.49 412.46,-342.49 412.46,-215.29 412.46,-215.29 412.46,-209.29 418.46,-203.29 424.46,-203.29 424.46,-203.29 604.13,-203.29 604.13,-203.29 610.13,-203.29 616.13,-209.29 616.13,-215.29 616.13,-215.29 616.13,-342.49 616.13,-342.49 616.13,-348.49 610.13,-354.49 604.13,-354.49"/>
-<text xml:space="preserve" text-anchor="middle" x="514.29" y="-305.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Program</text>
-<text xml:space="preserve" text-anchor="middle" x="514.29" y="-269.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">menjalankan</text>
-<text xml:space="preserve" text-anchor="middle" x="514.29" y="-233.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">alat</text>
+<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M648.83,-346.36C648.83,-346.36 459.95,-346.36 459.95,-346.36 453.95,-346.36 447.95,-340.36 447.95,-334.36 447.95,-334.36 447.95,-243.16 447.95,-243.16 447.95,-237.16 453.95,-231.16 459.95,-231.16 459.95,-231.16 648.83,-231.16 648.83,-231.16 654.83,-231.16 660.83,-237.16 660.83,-243.16 660.83,-243.16 660.83,-334.36 660.83,-334.36 660.83,-340.36 654.83,-346.36 648.83,-346.36"/>
+<text xml:space="preserve" text-anchor="middle" x="554.39" y="-297.76" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Program runs</text>
+<text xml:space="preserve" text-anchor="middle" x="554.39" y="-261.76" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">the tool</text>
 </g>
 <g id="edge2" class="edge">
 <title>n1&#45;&gt;n2</title>
-<path fill="none" stroke="#9b2774" stroke-width="3" d="M359.53,-278.89C370.9,-278.89 382.81,-278.89 394.78,-278.89"/>
-<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="394.53,-283.09 406.53,-278.89 394.53,-274.69 394.53,-283.09"/>
+<path fill="none" stroke="#9b2774" stroke-width="3" d="M395.51,-288.76C406.87,-288.76 418.55,-288.76 430.16,-288.76"/>
+<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="429.95,-292.96 441.95,-288.76 429.95,-284.56 429.95,-292.96"/>
 </g>
 <g id="node4" class="node">
 <title>n3</title>
-<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M857.07,-336.49C857.07,-336.49 681.52,-336.49 681.52,-336.49 675.52,-336.49 669.52,-330.49 669.52,-324.49 669.52,-324.49 669.52,-233.29 669.52,-233.29 669.52,-227.29 675.52,-221.29 681.52,-221.29 681.52,-221.29 857.07,-221.29 857.07,-221.29 863.07,-221.29 869.07,-227.29 869.07,-233.29 869.07,-233.29 869.07,-324.49 869.07,-324.49 869.07,-330.49 863.07,-336.49 857.07,-336.49"/>
-<text xml:space="preserve" text-anchor="middle" x="769.29" y="-287.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Hasil masuk</text>
-<text xml:space="preserve" text-anchor="middle" x="769.29" y="-251.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">riwayat</text>
+<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M892.17,-346.36C892.17,-346.36 726.61,-346.36 726.61,-346.36 720.61,-346.36 714.61,-340.36 714.61,-334.36 714.61,-334.36 714.61,-243.16 714.61,-243.16 714.61,-237.16 720.61,-231.16 726.61,-231.16 726.61,-231.16 892.17,-231.16 892.17,-231.16 898.17,-231.16 904.17,-237.16 904.17,-243.16 904.17,-243.16 904.17,-334.36 904.17,-334.36 904.17,-340.36 898.17,-346.36 892.17,-346.36"/>
+<text xml:space="preserve" text-anchor="middle" x="809.39" y="-297.76" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Result goes</text>
+<text xml:space="preserve" text-anchor="middle" x="809.39" y="-261.76" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">into history</text>
 </g>
 <g id="edge3" class="edge">
 <title>n2&#45;&gt;n3</title>
-<path fill="none" stroke="#9b2774" stroke-width="3" d="M617.47,-278.89C628.84,-278.89 640.49,-278.89 652.02,-278.89"/>
-<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="651.66,-283.09 663.66,-278.89 651.66,-274.69 651.66,-283.09"/>
+<path fill="none" stroke="#9b2774" stroke-width="3" d="M662.32,-288.76C673.87,-288.76 685.64,-288.76 697.24,-288.76"/>
+<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="696.94,-292.96 708.94,-288.76 696.94,-284.56 696.94,-292.96"/>
 </g>
 </g>
 </svg>

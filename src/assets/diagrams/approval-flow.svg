@@ -1,48 +1,46 @@
-<svg width="927pt" height="581pt"
- viewBox="0.00 0.00 927.00 581.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 552.19)">
+<svg width="968pt" height="604pt"
+ viewBox="0.00 0.00 968.00 604.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 575.13)">
 <title>G</title>
-<text xml:space="preserve" text-anchor="middle" x="434.65" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Tindakan baru bawaannya bertanya</text>
+<text xml:space="preserve" text-anchor="middle" x="455.04" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">A new action asks by default</text>
 <g id="node1" class="node">
 <title>n0</title>
-<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M180.75,-336.49C180.75,-336.49 11.87,-336.49 11.87,-336.49 5.87,-336.49 -0.13,-330.49 -0.13,-324.49 -0.13,-324.49 -0.13,-233.29 -0.13,-233.29 -0.13,-227.29 5.87,-221.29 11.87,-221.29 11.87,-221.29 180.75,-221.29 180.75,-221.29 186.75,-221.29 192.75,-227.29 192.75,-233.29 192.75,-233.29 192.75,-324.49 192.75,-324.49 192.75,-330.49 186.75,-336.49 180.75,-336.49"/>
-<text xml:space="preserve" text-anchor="middle" x="96.31" y="-287.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Agent ingin</text>
-<text xml:space="preserve" text-anchor="middle" x="96.31" y="-251.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">bertindak</text>
+<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M189.69,-347.96C189.69,-347.96 12.49,-347.96 12.49,-347.96 6.49,-347.96 0.49,-341.96 0.49,-335.96 0.49,-335.96 0.49,-244.76 0.49,-244.76 0.49,-238.76 6.49,-232.76 12.49,-232.76 12.49,-232.76 189.69,-232.76 189.69,-232.76 195.69,-232.76 201.69,-238.76 201.69,-244.76 201.69,-244.76 201.69,-335.96 201.69,-335.96 201.69,-341.96 195.69,-347.96 189.69,-347.96"/>
+<text xml:space="preserve" text-anchor="middle" x="101.09" y="-299.36" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Agent wants</text>
+<text xml:space="preserve" text-anchor="middle" x="101.09" y="-263.36" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">to act</text>
 </g>
 <g id="node2" class="node">
 <title>n1</title>
-<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M401.82,-336.49C401.82,-336.49 258.8,-336.49 258.8,-336.49 252.8,-336.49 246.8,-330.49 246.8,-324.49 246.8,-324.49 246.8,-233.29 246.8,-233.29 246.8,-227.29 252.8,-221.29 258.8,-221.29 258.8,-221.29 401.82,-221.29 401.82,-221.29 407.82,-221.29 413.82,-227.29 413.82,-233.29 413.82,-233.29 413.82,-324.49 413.82,-324.49 413.82,-330.49 407.82,-336.49 401.82,-336.49"/>
-<text xml:space="preserve" text-anchor="middle" x="330.31" y="-287.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Cek</text>
-<text xml:space="preserve" text-anchor="middle" x="330.31" y="-251.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">kebijakan</text>
+<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M414.68,-347.96C414.68,-347.96 267.49,-347.96 267.49,-347.96 261.49,-347.96 255.49,-341.96 255.49,-335.96 255.49,-335.96 255.49,-244.76 255.49,-244.76 255.49,-238.76 261.49,-232.76 267.49,-232.76 267.49,-232.76 414.68,-232.76 414.68,-232.76 420.68,-232.76 426.68,-238.76 426.68,-244.76 426.68,-244.76 426.68,-335.96 426.68,-335.96 426.68,-341.96 420.68,-347.96 414.68,-347.96"/>
+<text xml:space="preserve" text-anchor="middle" x="341.09" y="-299.36" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Check the</text>
+<text xml:space="preserve" text-anchor="middle" x="341.09" y="-263.36" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">policy</text>
 </g>
 <g id="edge1" class="edge">
 <title>n0&#45;&gt;n1</title>
-<path fill="none" stroke="#9b2774" stroke-width="3" d="M194.02,-278.89C205.59,-278.89 217.44,-278.89 229.06,-278.89"/>
-<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="228.76,-283.09 240.76,-278.89 228.76,-274.69 228.76,-283.09"/>
+<path fill="none" stroke="#9b2774" stroke-width="3" d="M203.02,-290.36C214.56,-290.36 226.33,-290.36 237.89,-290.36"/>
+<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="237.49,-294.56 249.49,-290.36 237.49,-286.16 237.49,-294.56"/>
 </g>
 <g id="node3" class="node">
 <title>n2</title>
-<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M614.67,-354.49C614.67,-354.49 479.95,-354.49 479.95,-354.49 473.95,-354.49 467.95,-348.49 467.95,-342.49 467.95,-342.49 467.95,-215.29 467.95,-215.29 467.95,-209.29 473.95,-203.29 479.95,-203.29 479.95,-203.29 614.67,-203.29 614.67,-203.29 620.67,-203.29 626.67,-209.29 626.67,-215.29 626.67,-215.29 626.67,-342.49 626.67,-342.49 626.67,-348.49 620.67,-354.49 614.67,-354.49"/>
-<text xml:space="preserve" text-anchor="middle" x="547.31" y="-305.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Aman:</text>
-<text xml:space="preserve" text-anchor="middle" x="547.31" y="-269.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">langsung</text>
-<text xml:space="preserve" text-anchor="middle" x="547.31" y="-233.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">jalan</text>
+<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M646.02,-347.96C646.02,-347.96 492.16,-347.96 492.16,-347.96 486.16,-347.96 480.16,-341.96 480.16,-335.96 480.16,-335.96 480.16,-244.76 480.16,-244.76 480.16,-238.76 486.16,-232.76 492.16,-232.76 492.16,-232.76 646.02,-232.76 646.02,-232.76 652.02,-232.76 658.02,-238.76 658.02,-244.76 658.02,-244.76 658.02,-335.96 658.02,-335.96 658.02,-341.96 652.02,-347.96 646.02,-347.96"/>
+<text xml:space="preserve" text-anchor="middle" x="569.09" y="-299.36" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Safe: runs</text>
+<text xml:space="preserve" text-anchor="middle" x="569.09" y="-263.36" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">right away</text>
 </g>
 <g id="edge2" class="edge">
 <title>n1&#45;&gt;n2</title>
-<path fill="none" stroke="#9b2774" stroke-width="3" d="M415.05,-278.89C426.59,-278.89 438.51,-278.89 450.25,-278.89"/>
-<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="450.13,-283.09 462.13,-278.89 450.13,-274.69 450.13,-283.09"/>
+<path fill="none" stroke="#9b2774" stroke-width="3" d="M428.17,-290.36C439.45,-290.36 451.11,-290.36 462.66,-290.36"/>
+<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="462.33,-294.56 474.33,-290.36 462.33,-286.16 462.33,-294.56"/>
 </g>
 <g id="node4" class="node">
 <title>n3</title>
-<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M857.65,-354.49C857.65,-354.49 692.97,-354.49 692.97,-354.49 686.97,-354.49 680.97,-348.49 680.97,-342.49 680.97,-342.49 680.97,-215.29 680.97,-215.29 680.97,-209.29 686.97,-203.29 692.97,-203.29 692.97,-203.29 857.65,-203.29 857.65,-203.29 863.65,-203.29 869.65,-209.29 869.65,-215.29 869.65,-215.29 869.65,-342.49 869.65,-342.49 869.65,-348.49 863.65,-354.49 857.65,-354.49"/>
-<text xml:space="preserve" text-anchor="middle" x="775.31" y="-305.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Berisiko:</text>
-<text xml:space="preserve" text-anchor="middle" x="775.31" y="-269.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">minta</text>
-<text xml:space="preserve" text-anchor="middle" x="775.31" y="-233.89" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">persetujuan</text>
+<path fill="#f8e2f1" stroke="#9b2774" stroke-width="3" d="M898.01,-347.96C898.01,-347.96 724.17,-347.96 724.17,-347.96 718.17,-347.96 712.17,-341.96 712.17,-335.96 712.17,-335.96 712.17,-244.76 712.17,-244.76 712.17,-238.76 718.17,-232.76 724.17,-232.76 724.17,-232.76 898.01,-232.76 898.01,-232.76 904.01,-232.76 910.01,-238.76 910.01,-244.76 910.01,-244.76 910.01,-335.96 910.01,-335.96 910.01,-341.96 904.01,-347.96 898.01,-347.96"/>
+<text xml:space="preserve" text-anchor="middle" x="811.09" y="-299.36" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Risky: ask</text>
+<text xml:space="preserve" text-anchor="middle" x="811.09" y="-263.36" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">for approval</text>
 </g>
 <g id="edge3" class="edge">
 <title>n2&#45;&gt;n3</title>
-<path fill="none" stroke="#9b2774" stroke-width="3" d="M627.99,-278.89C639.43,-278.89 651.38,-278.89 663.3,-278.89"/>
-<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="662.94,-283.09 674.94,-278.89 662.94,-274.69 662.94,-283.09"/>
+<path fill="none" stroke="#9b2774" stroke-width="3" d="M659.46,-290.36C670.87,-290.36 682.68,-290.36 694.43,-290.36"/>
+<polygon fill="#9b2774" stroke="#9b2774" stroke-width="3" points="694.43,-294.56 706.43,-290.36 694.43,-286.16 694.43,-294.56"/>
 </g>
 </g>
 </svg>
