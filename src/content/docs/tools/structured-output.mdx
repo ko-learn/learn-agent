@@ -1,0 +1,111 @@
+---
+title: Keluaran Terstruktur dan Validasi
+description: Meminta model menjawab dalam format JSON yang bisa diperiksa, memvalidasi sebelum dipakai, dan menangani jawaban yang rusak dengan percobaan ulang yang terkendali.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Jawaban model berupa teks bebas. Program butuh data yang pasti: kategori, angka, daftar. Jembatannya ialah keluaran terstruktur, dan aturan emasnya: jangan percaya, validasi.
+
+![Ilustrasi untuk bab Keluaran Terstruktur dan Validasi](../../../assets/chapter-art/tools-structured-output.svg)
+
+## Minta bentuk yang jelas
+
+Dalam prompt atau definisi alat, sebut bentuk yang kamu harapkan dengan kolom, tipe, dan nilai yang diizinkan. Makin sempit pilihannya, makin kecil peluang jawaban aneh. Daftar tertutup seperti `"bug" | "feature" | "question"` jauh lebih aman daripada kategori bebas.
+
+## Validasi sebelum memakai
+
+Apa pun yang datang dari model harus dianggap masukan pengguna: bisa rusak, bisa salah tipe. Di contoh ini, model disimulasikan dengan beberapa jawaban, dan validator memeriksa tiap jawaban.
+
+```js
+const ALLOWED = ['bug', 'feature', 'question'];
+
+function validate(raw) {
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    return { ok: false, error: 'bukan JSON valid' };
+  }
+  if (!ALLOWED.includes(data.category)) {
+    return { ok: false, error: `kategori tidak dikenal: ${data.category}` };
+  }
+  if (!Number.isInteger(data.priority) || data.priority < 1 || data.priority > 3) {
+    return { ok: false, error: 'priority harus 1 sampai 3' };
+  }
+  return { ok: true, data };
+}
+
+const answers = [
+  '{"category":"bug","priority":2}',
+  'Tentu! Ini hasilnya: {"category":"bug"}',
+  '{"category":"urgent","priority":1}',
+  '{"category":"feature","priority":9}',
+];
+for (const a of answers) console.log(validate(a));
+```
+
+```text
+{ ok: true, data: { category: 'bug', priority: 2 } }
+{ ok: false, error: 'bukan JSON valid' }
+{ ok: false, error: 'kategori tidak dikenal: urgent' }
+{ ok: false, error: 'priority harus 1 sampai 3' }
+```
+
+Hanya jawaban pertama lolos. Jawaban kedua gagal karena model menambahkan kalimat pembuka, yang sering terjadi. Sisanya gagal karena nilainya di luar daftar yang diizinkan.
+
+## Percobaan ulang yang terkendali
+
+Saat validasi gagal, kamu bisa meminta model memperbaiki dengan menyertakan pesan galatnya. Tapi batasi jumlah percobaan, karena loop tanpa batas membakar biaya.
+
+```js
+const replies = [
+  'Hasilnya: {"category":"bug"}',
+  '{"category":"bug","priority":2}',
+];
+let attempt = 0;
+const fakeModel = () => replies[attempt++];
+
+function validate(raw) {
+  try {
+    const d = JSON.parse(raw);
+    return Number.isInteger(d.priority) ? { ok: true, data: d } : { ok: false, error: 'priority hilang' };
+  } catch {
+    return { ok: false, error: 'bukan JSON valid' };
+  }
+}
+
+for (let i = 0; i < 3; i++) {
+  const result = validate(fakeModel());
+  console.log(`percobaan ${i + 1}:`, result.ok ? 'berhasil' : result.error);
+  if (result.ok) break;
+}
+```
+
+```text
+percobaan 1: bukan JSON valid
+percobaan 2: berhasil
+```
+
+Percobaan pertama gagal, yang kedua berhasil, dan loop berhenti. Batas tiga percobaan menjamin biaya nggak lepas kendali. Kalau semuanya gagal, jangan diam-diam memakai data setengah jadi: laporkan kegagalan atau serahkan ke manusia.
+
+## Skema sebagai kontrak
+
+Tuliskan bentuk data sebagai skema, misalnya JSON Schema, lalu pakai skema yang sama untuk prompt dan validasi. Dengan satu sumber kebenaran, prompt dan kode nggak saling menyimpang saat bentuknya berubah.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Periksa kode agent untuk `JSON.parse` tanpa `try`, dan hasil model yang dipakai langsung tanpa validasi tipe dan rentang. Pastikan ada batas percobaan ulang dan jalur yang jelas saat semuanya gagal.
+</Aside>
+
+## Kolom yang nggak boleh dipercaya begitu saja
+
+Beberapa kolom perlu perhatian ekstra. Id yang dikembalikan model harus dicocokkan dengan data yang memang ada, karena model bisa mengarang id yang terlihat meyakinkan. Angka perlu dicek rentangnya. Teks bebas yang nanti ditampilkan ke pengguna atau disisipkan ke perintah harus dibersihkan, karena isinya bisa berasal dari dokumen yang nggak tepercaya. Validasi bentuk saja nggak cukup, nilainya juga harus masuk akal untuk sistemmu.
+
+## Ringkasan
+
+- Minta bentuk data yang sempit, dengan nilai terbatas bila mungkin.
+- Perlakukan keluaran model sebagai masukan nggak tepercaya dan validasi tiap kolom.
+- Percobaan ulang dengan pesan galat boleh, tapi harus punya batas.
+- Satu skema untuk prompt dan validasi mencegah keduanya saling menyimpang.

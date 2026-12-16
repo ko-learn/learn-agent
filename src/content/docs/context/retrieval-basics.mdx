@@ -1,0 +1,78 @@
+---
+title: Mengambil Konteks dengan Retrieval
+description: Memberi model pengetahuan yang relevan dengan mencari potongan dokumen sebelum bertanya, memahami potongan dan skor kemiripan, serta kenapa pencarian yang buruk menghasilkan jawaban yang buruk.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Model nggak tahu isi dokumen internalmu, dan jendela konteksnya terbatas, jadi kamu nggak bisa menempelkan semuanya. Retrieval menyelesaikannya: cari potongan yang relevan lebih dulu, lalu berikan hanya itu kepada model.
+
+![Ilustrasi untuk bab Mengambil Konteks dengan Retrieval](../../../assets/chapter-art/context-retrieval-basics.svg)
+
+## Alurnya
+
+Ada tiga langkah. Pecah dokumen menjadi potongan kecil, cari potongan yang paling cocok dengan pertanyaan, lalu sisipkan potongan itu ke prompt bersama pertanyaannya. Kualitas jawaban hampir selalu ditentukan di langkah pencarian, bukan di model.
+
+## Pencarian sederhana
+
+Sistem produksi memakai embedding, yaitu vektor angka yang menangkap makna. Prinsipnya bisa kamu lihat dengan versi sederhana yang menghitung kata yang sama antara pertanyaan dan potongan.
+
+```js
+const chunks = [
+  'Pengembalian dana diproses dalam 7 hari kerja setelah barang diterima.',
+  'Pengiriman reguler memakan waktu 2 sampai 4 hari kerja.',
+  'Kata sandi bisa diganti lewat menu profil, bagian keamanan.',
+];
+
+function words(text) {
+  return new Set(text.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' '));
+}
+
+function score(query, chunk) {
+  const q = words(query);
+  const c = words(chunk);
+  let shared = 0;
+  for (const w of q) if (c.has(w)) shared++;
+  return shared;
+}
+
+const query = 'berapa lama pengembalian dana';
+const ranked = chunks
+  .map((text) => ({ text, score: score(query, text) }))
+  .sort((a, b) => b.score - a.score);
+
+console.log(ranked[0].score, ranked[0].text);
+console.log(ranked[1].score, ranked[1].text);
+```
+
+```text
+2 Pengembalian dana diproses dalam 7 hari kerja setelah barang diterima.
+0 Pengiriman reguler memakan waktu 2 sampai 4 hari kerja.
+```
+
+Potongan tentang pengembalian dana menang dengan skor tertinggi. Pendekatan kata sama ini rapuh: ia gagal kalau pertanyaan memakai sinonim, dan itulah alasan embedding dipakai di praktik.
+
+## Ukuran potongan
+
+Potongan terlalu besar membawa banyak hal yang nggak relevan dan menghabiskan konteks. Potongan terlalu kecil kehilangan konteks di sekitarnya, sehingga kalimat jadi ambigu. Titik awal yang umum ialah beberapa paragraf per potongan dengan sedikit tumpang tindih, lalu disesuaikan dengan hasil nyata.
+
+## Saat pencarian salah
+
+Kalau potongan yang diambil nggak relevan, model akan menjawab dari potongan yang salah dengan percaya diri, atau mengarang. Dua pertahanan: tampilkan sumber potongan di jawaban supaya bisa diperiksa, dan izinkan model menjawab "nggak ada di dokumen" ketika potongan yang ditemukan nggak menjawab pertanyaan.
+
+## Mengukur retrieval
+
+Pisahkan evaluasi pencarian dari evaluasi jawaban. Siapkan beberapa pertanyaan dengan potongan yang benar, lalu cek apakah potongan itu muncul di tiga hasil teratas. Kalau pencariannya buruk, mengganti model nggak akan membantu.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Minta agent menampilkan potongan yang diambil untuk beberapa pertanyaan uji, bukan hanya jawaban akhirnya. Kalau potongannya meleset, perbaiki pencarian atau cara memotong dulu sebelum menyentuh prompt.
+</Aside>
+
+## Ringkasan
+
+- Retrieval mencari potongan relevan dulu, lalu memberikannya ke model bersama pertanyaan.
+- Kualitas jawaban sangat bergantung pada kualitas pencarian.
+- Ukuran potongan perlu seimbang antara konteks cukup dan noise sedikit.
+- Tampilkan sumber, izinkan jawaban "nggak ada", dan ukur pencarian terpisah dari jawaban.

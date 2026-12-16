@@ -19,9 +19,9 @@ hero:
 import { Icon } from '@astrojs/starlight/components';
 
 <div class="home-stats">
-	<div><strong>12</strong><span>bab pendek</span></div>
+	<div><strong>16</strong><span>bab pendek</span></div>
 	<div><strong>6</strong><span>bagian materi</span></div>
-	<div><strong>17</strong><span>blok kode untuk dicoba</span></div>
+	<div><strong>22</strong><span>blok kode untuk dicoba</span></div>
 </div>
 
 ## Isi materi
@@ -50,15 +50,15 @@ import { Icon } from '@astrojs/starlight/components';
 
 </section>
 
-<section class="chap" data-section="context" data-total="2">
+<section class="chap" data-section="context" data-total="3">
 <img class="chap__art" src="sections/context.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Konteks
 
 <p class="chap__desc">Menyusun context window, anggaran token, memori, dan kompaksi.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Konteks">
 <form method="dialog" class="chap__dialog-head"><strong>Konteks</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -66,21 +66,22 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="context/context-engineering/" title="Memilih apa yang masuk ke context window agent lewat anggaran token dan prioritas, supaya informasi penting nggak terdorong keluar.">Context Engineering</a><small>3 mnt</small></li>
 <li><a href="context/memory-compaction/" title="Cara meringkas riwayat percakapan yang panjang tanpa kehilangan fakta penting, dengan fakta yang disematkan dan ringkasan bagian lama.">Memori dan Kompaksi</a><small>3 mnt</small></li>
+<li><a href="context/retrieval-basics/" title="Memberi model pengetahuan yang relevan dengan mencari potongan dokumen sebelum bertanya, memahami potongan dan skor kemiripan, serta kenapa pencarian yang buruk menghasilkan jawaban yang buruk.">Mengambil Konteks dengan Retrieval</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="tools" data-total="2">
+<section class="chap" data-section="tools" data-total="3">
 <img class="chap__art" src="sections/tools.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Tool
 
 <p class="chap__desc">Merancang tool yang jelas, menangani hasil besar, dan memulihkan error.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Tool">
 <form method="dialog" class="chap__dialog-head"><strong>Tool</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -88,21 +89,22 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="tools/designing-tools/" title="Cara menulis nama, deskripsi, dan validasi input tool supaya model memakainya dengan benar, dan pesan error yang membantu model memperbaiki diri.">Merancang Tool</a><small>3 mnt</small></li>
 <li><a href="tools/tool-results/" title="Memangkas output tool yang besar dengan menyisakan awal dan akhir, memberi tahu model bagian mana yang terpotong, dan memulihkan error.">Hasil Tool dan Error</a><small>3 mnt</small></li>
+<li><a href="tools/structured-output/" title="Meminta model menjawab dalam format JSON yang bisa diperiksa, memvalidasi sebelum dipakai, dan menangani jawaban yang rusak dengan percobaan ulang yang terkendali.">Keluaran Terstruktur dan Validasi</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="safety" data-total="2">
+<section class="chap" data-section="safety" data-total="3">
 <img class="chap__art" src="sections/safety.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Izin dan Keamanan
 
 <p class="chap__desc">Allowlist perintah, sandbox, dan pertahanan terhadap prompt injection.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Izin dan Keamanan">
 <form method="dialog" class="chap__dialog-head"><strong>Izin dan Keamanan</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -110,21 +112,22 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="safety/permissions/" title="Cara menyaring perintah agent dengan allowlist, meminta persetujuan untuk aksi berisiko, dan menjalankan agent di sandbox yang bisa dibuang.">Izin dan Sandbox</a><small>3 mnt</small></li>
 <li><a href="safety/prompt-injection/" title="Kenapa teks dari luar bisa membajak agent, dan pertahanan sederhana berupa pelacakan sumber yang nggak tepercaya dan persetujuan untuk aksi berefek samping.">Prompt Injection di Agent</a><small>3 mnt</small></li>
+<li><a href="safety/human-in-the-loop/" title="Memilah tindakan agent berdasarkan risiko, meminta persetujuan untuk yang nggak bisa dibatalkan, dan merancang permintaan persetujuan yang cukup jelas untuk dinilai.">Persetujuan Manusia untuk Tindakan Berisiko</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="workflow" data-total="2">
+<section class="chap" data-section="workflow" data-total="3">
 <img class="chap__art" src="sections/workflow.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Alur Kerja
 
 <p class="chap__desc">Menulis tugas yang bisa dikerjakan agent dan memverifikasi hasilnya.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Alur Kerja">
 <form method="dialog" class="chap__dialog-head"><strong>Alur Kerja</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -132,6 +135,7 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="workflow/task-brief/" title="Struktur tugas yang bisa dikerjakan agent dengan benar, yaitu tujuan, konteks, batasan, dan kriteria selesai, beserta pemeriksa sederhana untuk menilai kelengkapannya.">Menulis Tugas untuk Agent</a><small>3 mnt</small></li>
 <li><a href="workflow/verification/" title="Kenapa klaim selesai dari agent perlu dicek, dan cara membuat gerbang verifikasi yang menjalankan tes dan pemeriksaan sendiri sebelum menerima hasilnya.">Memverifikasi Hasil Agent</a><small>3 mnt</small></li>
+<li><a href="workflow/planning-loops/" title="Memahami loop dasar agent dari berpikir, bertindak, dan mengamati, kenapa rencana tertulis membantu, dan batas langkah yang mencegah agent berputar tanpa akhir.">Rencana dan Loop Kerja Agent</a><small>4 mnt</small></li>
 </ol>
 
 </dialog>
@@ -190,10 +194,10 @@ Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
 
 <ol class="path">
 <li><strong>Mulai</strong><span><a href="getting-started/workflow-vs-agent/">Workflow atau Agent</a><a href="getting-started/anatomy/">Anatomi Sebuah Agent</a></span></li>
-<li><strong>Konteks</strong><span><a href="context/context-engineering/">Context Engineering</a><a href="context/memory-compaction/">Memori dan Kompaksi</a></span></li>
-<li><strong>Tool</strong><span><a href="tools/designing-tools/">Merancang Tool</a><a href="tools/tool-results/">Hasil Tool dan Error</a></span></li>
-<li><strong>Izin dan Keamanan</strong><span><a href="safety/permissions/">Izin dan Sandbox</a><a href="safety/prompt-injection/">Prompt Injection di Agent</a></span></li>
-<li><strong>Alur Kerja</strong><span><a href="workflow/task-brief/">Menulis Tugas untuk Agent</a><a href="workflow/verification/">Memverifikasi Hasil Agent</a></span></li>
+<li><strong>Konteks</strong><span><a href="context/context-engineering/">Context Engineering</a><a href="context/memory-compaction/">Memori dan Kompaksi</a><a href="context/retrieval-basics/">Mengambil Konteks dengan Retrieval</a></span></li>
+<li><strong>Tool</strong><span><a href="tools/designing-tools/">Merancang Tool</a><a href="tools/tool-results/">Hasil Tool dan Error</a><a href="tools/structured-output/">Keluaran Terstruktur dan Validasi</a></span></li>
+<li><strong>Izin dan Keamanan</strong><span><a href="safety/permissions/">Izin dan Sandbox</a><a href="safety/prompt-injection/">Prompt Injection di Agent</a><a href="safety/human-in-the-loop/">Persetujuan Manusia untuk Tindakan Berisiko</a></span></li>
+<li><strong>Alur Kerja</strong><span><a href="workflow/task-brief/">Menulis Tugas untuk Agent</a><a href="workflow/verification/">Memverifikasi Hasil Agent</a><a href="workflow/planning-loops/">Rencana dan Loop Kerja Agent</a></span></li>
 <li><strong>Produksi</strong><span><a href="production/agent-evals/">Mengevaluasi Agent</a><a href="production/cost-reliability/">Biaya dan Keandalan</a></span></li>
 </ol>
 

@@ -1,0 +1,77 @@
+---
+title: Persetujuan Manusia untuk Tindakan Berisiko
+description: Memilah tindakan agent berdasarkan risiko, meminta persetujuan untuk yang nggak bisa dibatalkan, dan merancang permintaan persetujuan yang cukup jelas untuk dinilai.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Agent yang meminta izin untuk setiap hal akan segera diabaikan, dan agent yang nggak pernah meminta izin cepat atau lambat akan merusak sesuatu. Seninya ada di memilah: tindakan mana yang cukup dijalankan, dan mana yang perlu manusia.
+
+![Ilustrasi untuk bab Persetujuan Manusia untuk Tindakan Berisiko](../../../assets/chapter-art/safety-human-in-the-loop.svg)
+
+## Pilah berdasarkan risiko
+
+Dua pertanyaan menentukan tingkat risiko sebuah tindakan. Apakah bisa dibatalkan? Dan seberapa jauh dampaknya? Membaca berkas bisa dibatalkan dan nggak berdampak keluar, jadi aman. Menghapus folder, mengirim email, atau menjalankan perintah di server produksi sulit dibatalkan dan berdampak luas.
+
+| Tindakan | Bisa dibatalkan? | Dampak keluar? | Perlakuan |
+| --- | --- | --- | --- |
+| Membaca berkas | Ya | Nggak | Jalankan langsung |
+| Mengedit berkas di cabang | Ya (git) | Nggak | Jalankan, tinjau diff |
+| Menjalankan tes | Ya | Nggak | Jalankan langsung |
+| Menghapus data | Nggak | Mungkin | Minta persetujuan |
+| Mengirim pesan | Nggak | Ya | Minta persetujuan |
+| Deploy ke produksi | Sulit | Ya | Persetujuan dan jejak |
+
+Tabel seperti ini bisa kamu tuliskan sebagai aturan di konfigurasi agent, sehingga keputusan nggak bergantung pada tebakan model.
+
+## Kebijakan sebagai kode
+
+Di contoh ini, tiap tindakan dicek terhadap daftar sebelum dijalankan. Tindakan yang nggak dikenal diperlakukan sebagai berisiko, jadi sistem gagal ke arah aman.
+
+```js
+const POLICY = {
+  readFile: 'auto',
+  runTests: 'auto',
+  editFile: 'auto',
+  deleteFile: 'ask',
+  sendEmail: 'ask',
+};
+
+function decide(action) {
+  return POLICY[action] ?? 'ask';
+}
+
+for (const a of ['readFile', 'deleteFile', 'sendEmail', 'formatDisk']) {
+  console.log(a, '->', decide(a));
+}
+```
+
+```text
+readFile -> auto
+deleteFile -> ask
+sendEmail -> ask
+formatDisk -> ask
+```
+
+Tindakan `formatDisk` nggak ada di daftar, jadi hasilnya `ask`. Prinsip ini penting: bawaan yang aman berarti tindakan baru nggak otomatis diizinkan.
+
+## Permintaan yang bisa dinilai
+
+Persetujuan hanya berguna kalau kamu paham apa yang kamu setujui. Permintaan yang baik menyebut tindakan, sasarannya, alasannya, dan dampaknya, dalam bahasa yang singkat. "Izinkan menjalankan perintah?" membuat orang menekan ya tanpa membaca. Bandingkan dengan: "Hapus folder `build/` (412 berkas, bisa dibuat ulang dengan `npm run build`) untuk membersihkan hasil build lama."
+
+## Kelelahan persetujuan
+
+Kalau agent meminta persetujuan terlalu sering, manusia mulai menekan setuju otomatis. Jaga supaya permintaan langka dan bermakna dengan mengizinkan langsung semua tindakan yang aman dan bisa dibatalkan. Lebih sedikit permintaan berarti lebih banyak perhatian untuk yang benar-benar penting.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Baca daftar tindakan yang diizinkan otomatis di konfigurasi agent. Pastikan perintah destruktif seperti `rm -rf`, `git push --force`, dan akses produksi ada di sisi "minta persetujuan", dan bahwa bawaan untuk yang nggak dikenal ialah bertanya.
+</Aside>
+
+## Ringkasan
+
+- Pilah tindakan menurut bisa-tidaknya dibatalkan dan luas dampaknya.
+- Jalankan langsung yang aman, minta persetujuan untuk yang destruktif atau keluar.
+- Tindakan yang nggak dikenal sebaiknya default ke bertanya.
+- Permintaan persetujuan harus jelas dan langka, supaya manusia benar-benar membacanya.

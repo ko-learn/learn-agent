@@ -24,10 +24,10 @@ The lessons are located in `src/content/docs/`, with one folder per section:
 | Folder | Topics |
 |---|---|
 | `getting-started/` | Workflow atau Agent, Anatomi Sebuah Agent |
-| `context/` | Context Engineering, Memori dan Kompaksi |
-| `tools/` | Merancang Tool, Hasil Tool dan Error |
-| `safety/` | Izin dan Sandbox, Prompt Injection di Agent |
-| `workflow/` | Menulis Tugas untuk Agent, Memverifikasi Hasil Agent |
+| `context/` | Context Engineering, Memori dan Kompaksi, Mengambil Konteks dengan Retrieval |
+| `tools/` | Merancang Tool, Hasil Tool dan Error, Keluaran Terstruktur dan Validasi |
+| `safety/` | Izin dan Sandbox, Prompt Injection di Agent, Persetujuan Manusia untuk Tindakan Berisiko |
+| `workflow/` | Menulis Tugas untuk Agent, Memverifikasi Hasil Agent, Rencana dan Loop Kerja Agent |
 | `production/` | Mengevaluasi Agent, Biaya dan Keandalan |
 
 The order of chapters in the sidebar is controlled by `sidebar.order` in each file's frontmatter.
